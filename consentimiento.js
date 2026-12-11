@@ -9,7 +9,7 @@
   'use strict';
 
   var CONFIG = {
-    ga4: '', // ID de medición GA4, formato "G-XXXXXXXXXX"
+    ga4: 'G-QS58QHVVYR', // ID de medición GA4, formato "G-XXXXXXXXXX"
     linkedin: '',       // Partner ID de LinkedIn (solo números)
     linkedinConversiones: {
       // ID de conversión de Campaign Manager por tipo de clic (opcional)
@@ -20,7 +20,9 @@
 
   window.CMRO_LINKEDIN_LEAD = Number(CONFIG.linkedinConversiones.piloto) || 0;
 
-  var CLAVE = 'cmro_consentimiento';   // valor guardado: "aceptado" | "rechazado"
+  // Clave propia del v2: los dos borradores comparten dominio (neyi-san.github.io) y, con la misma clave,
+  // aceptar o rechazar en uno escondía el aviso en el otro.
+  var CLAVE = 'cmro_consentimiento_v2';   // valor guardado: "aceptado" | "rechazado"
   var VERSION = '1';                   // subir si cambia la política y hay que volver a preguntar
   var cargado = false;
 
