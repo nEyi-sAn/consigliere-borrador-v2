@@ -64,13 +64,14 @@ button { font: inherit; }
 .menu a:hover { color: var(--texto-claro); text-decoration: underline; text-underline-offset: 6px; }
 
 .portada-grid { flex: 1; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; align-content: center; padding-top: 8px; }
-.portada-texto { flex: 1 1 470px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+.portada-texto { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
 .portada-texto .etiqueta { color: var(--texto-suave); }
 .portada h1 { margin: 0; font-weight: 700; letter-spacing: -.035em; line-height: 1.02; font-size: clamp(40px, 4.3vw, 60px); }
 .portada h1 .serif { display: block; font-size: 1.12em; padding-top: 6px; }
 .bajada { margin: 0; font-size: 19px; line-height: 1.55; color: var(--texto-claro); max-width: 520px; }
 .acciones { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; align-items: flex-start; }
 .acciones-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+.portada .acciones-botones .boton { padding-left: 24px; padding-right: 24px; }  /* así los dos botones caben lado a lado */
 .microcopia { margin: 0; font-size: 13.5px; color: var(--texto-suave); }
 
 .portada-video { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
