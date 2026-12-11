@@ -3,20 +3,22 @@
   Cada ventana se abre SOLO cuando el visitante presiona un elemento marcado
   (data-abrir-piloto o data-abrir-cotizacion) o llega con el enlace directo
   (#pedir-piloto o #pedir-cotizacion).
-  Ambos formularios deben llegar a contacto@consiglieremro.cl. El envío real
-  (PHP del hosting) está pendiente: mientras DEMO sea true, se simula un envío correcto.
+  Ambos formularios se envían a /enviar-formulario.php (PHP del hosting), que los
+  reenvía a contacto@consiglieremro.cl.
 */
 (function () {
   'use strict';
 
-  var DEMO = true;    // true en la vista previa (GitHub Pages no corre PHP): no envía nada
+  var ENDPOINT = '/enviar-formulario.php';
+  // Fuera de consiglieremro.cl (por ejemplo en la vista previa de GitHub Pages, que no corre PHP)
+  // los formularios no envían nada: solo simulan un envío correcto.
+  var DEMO = !/(^|\.)consiglieremro\.cl$/.test(location.hostname);
 
   var FORMULARIOS = [
     {
       id: 'pedir-piloto',
       abrir: 'data-abrir-piloto',
       tipo: 'piloto',
-      endpoint: '/enviar-piloto.php',
       medir: function (origen) {
         if (window.gtag) window.gtag('event', 'solicitud_piloto', { origen: origen });
         if (window.fbq) window.fbq('track', 'Lead', { content_name: 'piloto-60-dias' });
@@ -27,7 +29,6 @@
       id: 'pedir-cotizacion',
       abrir: 'data-abrir-cotizacion',
       tipo: 'cotizacion',
-      endpoint: '/enviar-cotizacion.php',
       medir: function (origen) {
         if (window.gtag) window.gtag('event', 'solicitud_cotizacion', { origen: origen });
         if (window.fbq) window.fbq('track', 'Lead', { content_name: 'primera-cotizacion' });
@@ -84,7 +85,7 @@
       enviar.disabled = true;
       estado.textContent = 'Enviando…';
 
-      (DEMO ? Promise.resolve({ ok: true }) : fetch(cfg.endpoint, { method: 'POST', body: datos, headers: { 'Accept': 'application/json' } })
+      (DEMO ? Promise.resolve({ ok: true }) : fetch(ENDPOINT, { method: 'POST', body: datos, headers: { 'Accept': 'application/json' } })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); }))
         .then(function (res) {
           if (!res || !res.ok) throw new Error((res && res.error) || 'error');
