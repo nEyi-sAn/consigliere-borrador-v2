@@ -11,13 +11,22 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=8" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=9" />
 </head>
 <body>
+  <!-- Barra fija: aparece al bajar (la controla barra.js) -->
+  <header class="barra-fija" data-barra-fija hidden>
+    <div class="barra-cuerpo">
+      <a class="marca" href="index.html" aria-label="Consigliere MRO, inicio">
+        <img src="assets/img/logo-consigliere.png" alt="Consigliere MRO" width="256" height="256" />
+      </a>
+      <a class="legal-volver" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+    </div>
+  </header>
   <header class="legal-cabeza">
     <img class="portada-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" />
     <div class="contenedor">
-      <div class="cabecera">
+      <div class="cabecera" data-cabecera>
         <a class="marca" href="index.html" aria-label="Consigliere MRO, inicio">
           <img src="assets/img/logo-consigliere.png" alt="Consigliere MRO" width="256" height="256" />
         </a>
@@ -129,5 +138,6 @@
     </div>
   </div>
   <script src="consentimiento.js?v=3" defer></script>
+  <script src="barra.js?v=1" defer></script>
 </body>
 </html>

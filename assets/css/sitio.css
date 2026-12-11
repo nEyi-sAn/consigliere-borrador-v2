@@ -56,9 +56,23 @@ button { font: inherit; }
 
 .portada-cuerpo { flex: 1; width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen) 28px; display: flex; flex-direction: column; }
 
-.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 22px 0; }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 18px 0; }
 .marca { display: inline-flex; align-items: center; }
-.marca img { height: 84px; width: auto; filter: drop-shadow(0 10px 24px rgba(2, 12, 24, .45)); }
+.marca img { height: 160px; width: auto; filter: drop-shadow(0 10px 24px rgba(2, 12, 24, .45)); }  /* logo grande en la portada */
+
+/* ---------- Barra fija al bajar (la controla barra.js) ---------- */
+.barra-fija { position: fixed; top: 0; left: 0; right: 0; z-index: 800; color: var(--blanco);
+  background: rgba(4, 24, 43, .78); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 10px 30px rgba(2, 12, 24, .25);
+  transform: translateY(-100%); opacity: 0; visibility: hidden;
+  transition: transform .32s ease, opacity .32s ease, visibility 0s linear .32s; }
+.barra-fija.visible { transform: none; opacity: 1; visibility: visible; transition: transform .32s ease, opacity .32s ease, visibility 0s; }
+.barra-fija[hidden] { display: none; }
+.barra-cuerpo { max-width: var(--ancho); margin: 0 auto; padding: 10px var(--margen); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.barra-fija .marca img { height: 56px; filter: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .barra-fija { background: rgba(4, 24, 43, .95); } }
+/* Que los enlaces a secciones no queden bajo la barra */
+section[id], [id].ancla { scroll-margin-top: 92px; }
 .menu { display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
 .menu a { color: var(--blanco); text-decoration: none; }
 .menu a:hover { color: var(--texto-claro); text-decoration: underline; text-underline-offset: 6px; }
@@ -75,7 +89,7 @@ button { font: inherit; }
 .microcopia { margin: 0; font-size: 13.5px; color: var(--texto-suave); }
 
 .portada-video { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
-.recuadro { position: relative; width: 100%; max-width: min(600px, calc(100svh - 360px)); aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden;
+.recuadro { position: relative; width: 100%; max-width: min(600px, calc(100svh - 430px)); aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 40px 90px rgba(2, 12, 24, .5); background: #04182b; }
 .recuadro video { width: 100%; height: 100%; object-fit: cover; }
 
@@ -209,8 +223,8 @@ button { font: inherit; }
 .legal-cabeza { position: relative; overflow: hidden; background: var(--navy); color: var(--blanco); }
 .legal-cabeza .portada-fondo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: .55; }
 .legal-cabeza .contenedor { position: relative; }
-.legal-cabeza .cabecera { padding: 22px 0; }
-.legal-cabeza .marca img { height: 72px; }
+.legal-cabeza .cabecera { padding: 18px 0; }
+.legal-cabeza .marca img { height: 140px; }
 .legal-volver { color: var(--blanco); text-decoration: none; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .legal-volver:hover { text-decoration: underline; text-underline-offset: 6px; }
 .legal-titulo { padding: 56px 0 72px; max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
@@ -247,8 +261,12 @@ button { font: inherit; }
 }
 @media (max-width: 720px) {
   :root { --margen: 20px; }
-  .marca img { height: 64px; }
+  .marca img { height: 96px; }
   .menu a:not(.menu-cta) { display: none; }
+  .barra-cuerpo { padding-top: 8px; padding-bottom: 8px; gap: 12px; }
+  .barra-fija .marca img { height: 46px; }
+  .barra-fija .boton-chico { min-height: 44px; padding: 10px 18px; font-size: 14.5px; }
+  section[id], [id].ancla { scroll-margin-top: 72px; }
   .cabecera { flex-wrap: nowrap; }
   .portada-grid { gap: 32px; }
   .bajada { font-size: 17px; }
@@ -261,7 +279,7 @@ button { font: inherit; }
   .ind-lista .nombre { font-size: 20px; }
   .ind-lista button { min-height: 60px; }
   .wa-float { right: 14px; bottom: 14px; padding: 0 14px; }
-  .legal-cabeza .marca img { height: 56px; }
+  .legal-cabeza .marca img { height: 88px; }
   .legal-titulo { padding: 32px 0 48px; }
   .legal-cuerpo { padding: 56px 0 80px; }
   .legal-cuerpo h2 { font-size: 21px; gap: 12px; }
@@ -279,6 +297,6 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .franja-pista { animation: none; }
-  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton { transition: none; }
+  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton, .barra-fija, .barra-fija.visible { transition: none; }
   .piloto-dialog[open] { animation: none; }
 }

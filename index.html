@@ -23,9 +23,24 @@
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=8" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=9" />
 </head>
 <body>
+  <!-- Barra fija: aparece al bajar, cuando la cabecera de la portada sale de la pantalla (la controla barra.js) -->
+  <header class="barra-fija" data-barra-fija hidden>
+    <div class="barra-cuerpo">
+      <a class="marca" href="#inicio" aria-label="Consigliere MRO, volver arriba">
+        <img src="assets/img/logo-consigliere.png" alt="Consigliere MRO" width="256" height="256" />
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#industrias">Industrias</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="boton boton-chico" data-cta="piloto-barra" data-abrir-piloto href="#pedir-piloto">Piloto de 60 días</a>
+    </div>
+  </header>
   <main>
 
     <!-- ===================== PORTADA ===================== -->
@@ -33,7 +48,7 @@
       <img class="portada-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" />
 
       <div class="portada-cuerpo">
-        <header class="cabecera">
+        <header class="cabecera" data-cabecera>
           <a class="marca" href="#inicio" aria-label="Consigliere MRO, inicio">
             <img src="assets/img/logo-consigliere.png" alt="Consigliere MRO" width="256" height="256" />
           </a>
@@ -292,6 +307,7 @@
 
   <script src="consentimiento.js?v=3" defer></script>
   <script src="whatsapp.js?v=2" defer></script>
+  <script src="barra.js?v=1" defer></script>
   <script src="formularios.js?v=2" defer></script>
   <script src="assets/js/industrias.js?v=2" defer></script>
 </body>
