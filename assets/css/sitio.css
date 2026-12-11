@@ -219,8 +219,7 @@ button { font: inherit; }
 .legal-titulo .actualizada { margin: 0; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; color: var(--gris-azul); }
 
 .legal-cuerpo { padding: 80px 0 112px; }
-.legal-cuerpo .contenedor { max-width: calc(760px + 2 * var(--margen)); }
-.legal-cuerpo section { padding: 36px 0; border-top: 1px solid var(--linea); }
+.legal-cuerpo section { max-width: 760px; padding: 36px 0; border-top: 1px solid var(--linea); }
 .legal-cuerpo section:first-child { border-top: 0; padding-top: 0; }
 .legal-cuerpo h2 { margin: 0 0 16px; display: flex; align-items: baseline; gap: 16px; font-size: 24px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; color: var(--tinta); }
 .legal-cuerpo h2 .num { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; color: var(--suave); flex: none; width: 24px; }
