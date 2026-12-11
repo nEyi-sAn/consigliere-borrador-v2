@@ -159,10 +159,18 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 
 /* ---------- Pie ---------- */
 .pie { background: var(--navy-980); color: var(--gris-azul); border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; }
-.pie .contenedor { padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+.pie .contenedor { padding-top: 28px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
 .pie nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .pie a { color: var(--texto-claro); text-decoration: none; }
 .pie a:hover { text-decoration: underline; }
+.pie-redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+.pie-redes a { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+  color: var(--blanco); border: 1px solid rgba(255, 255, 255, .24); opacity: .82;
+  transition: opacity .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease; }
+.pie-redes a:hover, .pie-redes a:focus-visible { opacity: 1; text-decoration: none; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); transform: translateY(-2px); }
+.pie-redes a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
+.pie-redes svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pie-redes svg .relleno { fill: currentColor; stroke: none; }
 
 /* ---------- Aviso de cookies (mismo formato del borrador v1: abajo al centro) ---------- */
 .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 720px; margin: 0 auto;
@@ -297,6 +305,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .franja-pista { animation: none; }
-  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton, .barra-fija, .barra-fija.visible { transition: none; }
+  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton, .barra-fija, .barra-fija.visible, .pie-redes a { transition: none; }
+  .pie-redes a:hover, .pie-redes a:focus-visible { transform: none; }
   .piloto-dialog[open] { animation: none; }
 }
