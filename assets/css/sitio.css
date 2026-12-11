@@ -151,7 +151,8 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .contacto h2 { margin: 0; font-size: clamp(36px, 3.8vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; }
 .contacto-texto p:not(.etiqueta) { margin: 0; font-size: 18px; color: var(--texto-suave); max-width: 560px; }
 .contacto-texto .acciones { flex-direction: row; flex-wrap: wrap; }
-.contacto-datos { flex: 0 1 360px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, .14); }
+.contacto-lado { flex: 0 1 360px; display: flex; flex-direction: column; gap: 40px; }
+.contacto-datos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(255, 255, 255, .14); }
 .contacto-datos li { display: flex; align-items: center; gap: 16px; min-height: 60px; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 16px; }
 .contacto-datos span:first-child { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--gris-azul); width: 86px; flex: none; }
 .contacto-datos a { color: var(--blanco); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
@@ -163,14 +164,18 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .pie nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .pie a { color: var(--texto-claro); text-decoration: none; }
 .pie a:hover { text-decoration: underline; }
-.pie-redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
-.pie-redes a { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+/* Íconos de redes (monocromos, como los logos de clientes) */
+.redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+.redes a { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
   color: var(--blanco); border: 1px solid rgba(255, 255, 255, .34); opacity: .88;
   transition: opacity .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease; }
-.pie-redes a:hover, .pie-redes a:focus-visible { opacity: 1; text-decoration: none; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); transform: translateY(-2px); }
-.pie-redes a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
-.pie-redes svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.pie-redes svg .relleno { fill: currentColor; stroke: none; }
+.redes a:hover, .redes a:focus-visible { opacity: 1; text-decoration: none; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .7); transform: translateY(-2px); }
+.redes a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
+.redes svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.redes svg .relleno { fill: currentColor; stroke: none; }
+.redes-grandes { gap: 20px; }
+.redes-grandes a { width: 84px; height: 84px; border-width: 1.5px; border-color: rgba(255, 255, 255, .42); opacity: .92; }
+.redes-grandes svg { width: 38px; height: 38px; stroke-width: 1.6; }
 
 /* ---------- Aviso de cookies (mismo formato del borrador v1: abajo al centro) ---------- */
 .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 720px; margin: 0 auto;
@@ -287,6 +292,10 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .ind-lista .nombre { font-size: 20px; }
   .ind-lista button { min-height: 60px; }
   .wa-float { right: 14px; bottom: 14px; padding: 0 14px; }
+  .contacto-lado { gap: 32px; }
+  .redes-grandes { gap: 16px; }
+  .redes-grandes a { width: 64px; height: 64px; }
+  .redes-grandes svg { width: 30px; height: 30px; }
   .legal-cabeza .marca img { height: 88px; }
   .legal-titulo { padding: 32px 0 48px; }
   .legal-cuerpo { padding: 56px 0 80px; }
@@ -305,7 +314,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .franja-pista { animation: none; }
-  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton, .barra-fija, .barra-fija.visible, .pie-redes a { transition: none; }
-  .pie-redes a:hover, .pie-redes a:focus-visible { transform: none; }
+  .ind-visor > img, .ind-lista .nombre, .wa-float, .boton, .barra-fija, .barra-fija.visible, .redes a { transition: none; }
+  .redes a:hover, .redes a:focus-visible { transform: none; }
   .piloto-dialog[open] { animation: none; }
 }
