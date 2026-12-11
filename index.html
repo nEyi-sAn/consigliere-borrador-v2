@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=14" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=15" />
 </head>
 <body>
   <!-- Barra fija: aparece al bajar, cuando la cabecera de la portada sale de la pantalla (la controla barra.js) -->
@@ -117,6 +117,37 @@
             <li aria-hidden="true"><span class="pendiente">Espacio Cubierto · logo pendiente</span></li>
             <li aria-hidden="true"><img src="assets/img/clientes/madesal.png" alt="" style="--alto:34px" /></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IMPACTO ===================== -->
+    <section id="impacto" class="impacto" aria-labelledby="impacto-titulo" data-impacto>
+      <img class="impacto-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="contenedor">
+        <div class="impacto-cabeza">
+          <div class="impacto-titular">
+            <p class="etiqueta impacto-an">Impacto esperado</p>
+            <h2 id="impacto-titulo" class="impacto-an">20% del gasto.<br /><span class="serif">80% del tiempo.</span></h2>
+          </div>
+          <p class="impacto-intro impacto-an">El tail spend MRO es una parte menor del gasto total, pero absorbe una parte desproporcionada del tiempo operativo. Ahí está la oportunidad.</p>
+        </div>
+
+        <div class="impacto-cifras">
+          <span class="impacto-trazo" aria-hidden="true"></span>
+          <ul class="impacto-lista">
+            <li class="impacto-an"><span class="impacto-num">+<span data-cuenta="60">60</span>%</span><span class="impacto-txt">tiempo potencialmente liberado para el equipo de compras</span></li>
+            <li class="impacto-an"><span class="impacto-num"><span data-cuenta="8">8</span>–<span data-cuenta="12">12</span>%</span><span class="impacto-txt">ahorro típico esperado sobre el gasto histórico</span></li>
+            <li class="impacto-an"><span class="impacto-num">−<span data-cuenta="30">30</span>%</span><span class="impacto-txt">de compras urgentes</span></li>
+            <li class="impacto-an"><span class="impacto-num impacto-acento"><span data-cuenta="60">60</span> días</span><span class="impacto-txt">para validar el impacto antes de escalar</span></li>
+          </ul>
+          <span class="impacto-trazo" aria-hidden="true"></span>
+        </div>
+
+        <div class="impacto-pie impacto-an">
+          <span class="impacto-sello"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>100% trazabilidad</span>
+          <!-- PENDIENTE: Felipe confirma la fuente de las cifras -->
+          <span class="impacto-fuente">[FUENTE DE LAS CIFRAS: caso, estudio o estimación]</span>
         </div>
       </div>
     </section>
@@ -318,6 +349,7 @@
   <script src="consentimiento.js?v=3" defer></script>
   <script src="whatsapp.js?v=2" defer></script>
   <script src="barra.js?v=1" defer></script>
+  <script src="impacto.js?v=1" defer></script>
   <script src="formularios.js?v=2" defer></script>
   <script src="assets/js/industrias.js?v=2" defer></script>
 </body>
