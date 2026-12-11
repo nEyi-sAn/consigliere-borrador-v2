@@ -266,6 +266,9 @@ button { font: inherit; }
   .legal-cuerpo { padding: 56px 0 80px; }
   .legal-cuerpo h2 { font-size: 21px; gap: 12px; }
   .legal-cuerpo p, .legal-cuerpo li { font-size: 16px; }
+  .legal-cuerpo table { min-width: 0; }
+  .legal-cuerpo th, .legal-cuerpo td { padding: 14px 12px; font-size: 14px; }
+  .legal-cuerpo th { font-size: 11px; letter-spacing: .06em; }
   .wa-float span { display: none; }
   .piloto-dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
   .piloto-dialog[open] { display: flex; flex-direction: column; }
