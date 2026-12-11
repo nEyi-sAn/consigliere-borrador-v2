@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=3" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=4" />
 </head>
 <body>
   <main>
@@ -52,8 +52,11 @@
             <h1>Libera a compras de lo operativo.<span class="serif">Recupera control sobre tu MRO.</span></h1>
             <p class="bajada">Nos hacemos cargo de lo operativo de tus compras MRO menores para que tu equipo se dedique a lo estratégico. Un solo punto de compra y pago, con decisión multicriterio y visibilidad del gasto.</p>
             <div class="acciones">
-              <a class="boton" data-cta="piloto-portada" data-abrir-piloto href="#pedir-piloto">Solicita tu piloto de 60 días <span aria-hidden="true">→</span></a>
-              <p class="microcopia">Piloto reversible · Inicio por categorías críticas · Medición con KPIs acordados</p>
+              <div class="acciones-botones">
+                <a class="boton" data-cta="piloto-portada" data-abrir-piloto href="#pedir-piloto">Solicita tu piloto de 60 días <span aria-hidden="true">→</span></a>
+                <a class="boton boton-borde" data-cta="cotizacion-portada" data-abrir-cotizacion href="#pedir-cotizacion">Cotiza tu primera compra</a>
+              </div>
+              <p class="microcopia">Piloto de 60 días: reversible, parte por categorías críticas y se mide con KPIs acordados.</p>
             </div>
           </div>
 
@@ -191,6 +194,7 @@
           <p>Revisemos tus categorías, proveedores, urgencias y carga operativa para definir el alcance. Piloto reversible, con KPIs acordados.</p>
           <div class="acciones">
             <a class="boton" data-cta="piloto-cierre" data-abrir-piloto href="#pedir-piloto">Solicita tu piloto de 60 días <span aria-hidden="true">→</span></a>
+            <a class="boton boton-borde" data-cta="cotizacion-cierre" data-abrir-cotizacion href="#pedir-cotizacion">Cotiza tu primera compra</a>
             <a class="boton boton-borde" data-cta="whatsapp-cierre" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20quiero%20evaluar%20un%20piloto%20de%2060%20d%C3%ADas" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           </div>
         </div>
@@ -251,9 +255,45 @@
     </div>
   </dialog>
 
+  <!-- Ventana "Pedir cotización": usa el mismo diseño que la del piloto (clases piloto-*). La controla formularios.js -->
+  <dialog id="pedir-cotizacion" class="piloto-dialog" aria-labelledby="cotizacion-titulo">
+    <div class="piloto-head">
+      <p class="etiqueta">Primera cotización</p>
+      <h2 id="cotizacion-titulo">Cuéntanos qué necesitas comprar</h2>
+      <p>Déjanos el detalle y te respondemos con la cotización.</p>
+      <button type="button" class="piloto-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <form class="piloto-form" novalidate>
+      <label>Nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Empresa<input name="empresa" autocomplete="organization" required></label>
+      <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+      <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9" required></label>
+      <label class="ancho">¿Qué necesitas cotizar?<textarea name="detalle" required placeholder="Productos, cantidades, marca o código"></textarea></label>
+      <label>¿Para cuándo?<select name="plazo">
+        <option value="">Elige una opción</option>
+        <option>Urgente</option>
+        <option>Esta semana</option>
+        <option>Este mes</option>
+      </select></label>
+      <label>Lugar de entrega<input name="entrega" placeholder="Comuna o ciudad"></label>
+      <div class="trampa" aria-hidden="true"><label>Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+      <p class="nota">Usaremos estos datos solo para responder tu solicitud. <a href="privacidad.html">Política de privacidad</a>.</p>
+      <button type="submit" class="boton">Enviar solicitud</button>
+      <p class="form-estado" role="status" aria-live="polite"></p>
+    </form>
+    <div class="piloto-ok">
+      <h3>¡Solicitud recibida!</h3>
+      <p>Te contactaremos para preparar tu cotización.</p>
+      <div class="acciones">
+        <a class="boton boton-borde" data-cta="whatsapp-tras-cotizacion" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20acabo%20de%20enviar%20una%20solicitud%20de%20cotizaci%C3%B3n." target="_blank" rel="noopener">Seguir por WhatsApp</a>
+        <button type="button" class="boton" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="consentimiento.js?v=3" defer></script>
   <script src="whatsapp.js?v=2" defer></script>
-  <script src="piloto.js?v=2" defer></script>
+  <script src="formularios.js?v=1" defer></script>
   <script src="assets/js/industrias.js?v=2" defer></script>
 </body>
 </html>
