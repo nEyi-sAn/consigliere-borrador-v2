@@ -165,11 +165,11 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .pie a:hover { text-decoration: underline; }
 .pie-redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
 .pie-redes a { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
-  color: var(--blanco); border: 1px solid rgba(255, 255, 255, .24); opacity: .82;
+  color: var(--blanco); border: 1px solid rgba(255, 255, 255, .34); opacity: .88;
   transition: opacity .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease; }
 .pie-redes a:hover, .pie-redes a:focus-visible { opacity: 1; text-decoration: none; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); transform: translateY(-2px); }
 .pie-redes a:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
-.pie-redes svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pie-redes svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .pie-redes svg .relleno { fill: currentColor; stroke: none; }
 
 /* ---------- Aviso de cookies (mismo formato del borrador v1: abajo al centro) ---------- */
