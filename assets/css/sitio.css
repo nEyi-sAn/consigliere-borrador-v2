@@ -68,8 +68,8 @@ button { font: inherit; }
   transition: transform .32s ease, opacity .32s ease, visibility 0s linear .32s; }
 .barra-fija.visible { transform: none; opacity: 1; visibility: visible; transition: transform .32s ease, opacity .32s ease, visibility 0s; }
 .barra-fija[hidden] { display: none; }
-.barra-cuerpo { max-width: var(--ancho); margin: 0 auto; padding: 10px var(--margen); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.barra-fija .marca img { height: 56px; filter: none; }
+.barra-cuerpo { max-width: var(--ancho); margin: 0 auto; padding: 8px var(--margen); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.barra-fija .marca img { height: 64px; filter: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .barra-fija { background: rgba(4, 24, 43, .95); } }
 /* Que los enlaces a secciones no queden bajo la barra */
 section[id], [id].ancla { scroll-margin-top: 92px; }
@@ -264,7 +264,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .marca img { height: 96px; }
   .menu a:not(.menu-cta) { display: none; }
   .barra-cuerpo { padding-top: 8px; padding-bottom: 8px; gap: 12px; }
-  .barra-fija .marca img { height: 46px; }
+  .barra-fija .marca img { height: 52px; }
   .barra-fija .boton-chico { min-height: 44px; padding: 10px 18px; font-size: 14.5px; }
   section[id], [id].ancla { scroll-margin-top: 72px; }
   .cabecera { flex-wrap: nowrap; }
