@@ -57,21 +57,26 @@ function cmro_smtp_cmd($s, string $comando, array $esperado, string $paso): stri
   Puerto 465: TLS desde el inicio. Otro puerto (587): STARTTLS obligatorio.
   Nunca manda la clave por una conexión sin cifrar.
 */
-function cmro_smtp_abrir(array $cfg, bool $verificar) {
+function cmro_smtp_abrir(array $cfg, bool $verificar, bool $autenticar = true, bool $capturar = false) {
   $host   = (string) $cfg['host'];
   $puerto = (int) $cfg['puerto'];
+  // Si el certificado del servidor de correo está a nombre de otro servidor
+  // (habitual en hostings compartidos), se verifica contra ese nombre en vez
+  // de desactivar la verificación.
+  $nombre_cert = !empty($cfg['nombre_certificado']) ? (string) $cfg['nombre_certificado'] : $host;
   $tls = [
     'verify_peer'       => $verificar,
     'verify_peer_name'  => $verificar,
     'allow_self_signed' => !$verificar,
-    'peer_name'         => $host,
+    'peer_name'         => $nombre_cert,
     'SNI_enabled'       => true,
+    'capture_peer_cert' => $capturar,
   ];
   $ctx = stream_context_create(['ssl' => $tls]);
   $directo = isset($cfg['tls_directo']) ? (bool) $cfg['tls_directo'] : ($puerto === 465);
   $destino = ($directo ? 'ssl://' : 'tcp://') . $host . ':' . $puerto;
 
-  $s = @stream_socket_client($destino, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+  $s = @stream_socket_client($destino, $errno, $errstr, 10, STREAM_CLIENT_CONNECT, $ctx);
   if (!$s) {
     throw new RuntimeException('conexion: ' . ($errstr !== '' ? $errstr : 'no se pudo conectar') . ($directo ? ' (puede ser el certificado)' : ''));
   }
@@ -95,6 +100,10 @@ function cmro_smtp_abrir(array $cfg, bool $verificar) {
     $ehlo = cmro_smtp_cmd($s, 'EHLO ' . $nombre, [250], 'ehlo');
   }
 
+  if (!$autenticar) {
+    return $s;
+  }
+
   // Autenticación con la cuenta del dominio
   $usuario = (string) $cfg['usuario'];
   $clave   = (string) $cfg['clave'];
@@ -106,6 +115,27 @@ function cmro_smtp_abrir(array $cfg, bool $verificar) {
     cmro_smtp_cmd($s, base64_encode($clave), [235], 'clave');
   }
   return $s;
+}
+
+/** Nombres a los que está emitido el certificado de una conexión abierta con $capturar = true. */
+function cmro_smtp_nombres_cert($s): array {
+  $params = stream_context_get_params($s);
+  $cert = $params['options']['ssl']['peer_certificate'] ?? null;
+  if (!$cert) {
+    return [];
+  }
+  $info = openssl_x509_parse($cert) ?: [];
+  $nombres = [];
+  if (!empty($info['subject']['CN'])) {
+    $nombres[] = (string) $info['subject']['CN'];
+  }
+  foreach (explode(',', (string) ($info['extensions']['subjectAltName'] ?? '')) as $alt) {
+    $alt = trim($alt);
+    if (stripos($alt, 'DNS:') === 0) {
+      $nombres[] = substr($alt, 4);
+    }
+  }
+  return array_values(array_unique($nombres));
 }
 
 function cmro_smtp_cerrar($s): void {
