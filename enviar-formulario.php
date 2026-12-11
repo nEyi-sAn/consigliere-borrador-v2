@@ -3,13 +3,15 @@
   Consigliere MRO: recibe los dos formularios del sitio (piloto de 60 días y
   primera cotización) y los envía por correo a contacto@consiglieremro.cl.
 
-  Usa mail() del hosting, así que no guarda ninguna contraseña. Este archivo
-  puede estar en el repositorio público sin problema.
+  Envía por SMTP con la cuenta contacto@consiglieremro.cl (el hosting no
+  permite mail()). La clave NO está aquí: vive en config-correo.php, que solo
+  existe en el hosting y está fuera del repositorio (.gitignore).
   Responde en JSON: {"ok":true} o {"ok":false,"error":"..."}, que es lo que
   espera formularios.js.
 */
 declare(strict_types=1);
 date_default_timezone_set('America/Santiago');
+require __DIR__ . '/correo-smtp.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -112,7 +114,6 @@ if (is_file($marca) && (time() - (int) filemtime($marca)) < ESPERA) {
 // 7) Armar el correo (texto simple)
 $empresa = una_linea($datos['empresa']);
 $asunto  = 'Web: ' . $form['asunto'] . ' | ' . $empresa;
-$asunto  = '=?UTF-8?B?' . base64_encode($asunto) . '?=';
 
 $cuerpo = $form['asunto'] . " desde consiglieremro.cl\n\n";
 foreach ($form['campos'] as $nombre => [$etiqueta]) {
@@ -125,19 +126,15 @@ $cuerpo .= "\nBotón de origen: " . una_linea(cortar((string) ($_POST['origen'] 
 $cuerpo .= "\nFecha: " . date('d-m-Y H:i');
 $cuerpo .= "\n\nPara responder, usa Responder: el correo va directo a " . $correo . ".\n";
 
-$encabezados = implode("\r\n", [
-  'From: =?UTF-8?B?' . base64_encode('Sitio web Consigliere MRO') . '?= <' . REMITENTE . '>',
-  'Reply-To: ' . $correo,
-  'MIME-Version: 1.0',
-  'Content-Type: text/plain; charset=UTF-8',
-  'Content-Transfer-Encoding: 8bit',
-  'X-Mailer: consiglieremro.cl',
-]);
-
-// 8) Enviar. Algunos hostings no aceptan el parámetro -f: en ese caso se intenta sin él.
-$enviado = @mail(DESTINO, $asunto, $cuerpo, $encabezados, '-f' . REMITENTE);
-if (!$enviado) {
-  $enviado = @mail(DESTINO, $asunto, $cuerpo, $encabezados);
+// 8) Enviar por SMTP
+$cfg = cmro_smtp_config();
+if ($cfg === null) {
+  responder(false, 'config', 500);
 }
-
-$enviado ? responder(true) : responder(false, 'envio', 500);
+try {
+  cmro_smtp_enviar($cfg, DESTINO, REMITENTE, 'Sitio web Consigliere MRO', $correo, $asunto, $cuerpo);
+} catch (Throwable $e) {
+  error_log('consiglieremro formulario: ' . $e->getMessage());
+  responder(false, 'envio', 500);
+}
+responder(true);
