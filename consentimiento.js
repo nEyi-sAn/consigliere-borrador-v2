@@ -9,7 +9,7 @@
   'use strict';
 
   var CONFIG = {
-    ga4: '', // ID de medición GA4, formato "G-XXXXXXXXXX"
+    ga4: 'G-QS58QHVVYR', // ID de medición GA4, formato "G-XXXXXXXXXX"
     linkedin: '',       // Partner ID de LinkedIn (solo números)
     linkedinConversiones: {
       // ID de conversión de Campaign Manager por tipo de clic (opcional)
