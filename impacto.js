@@ -6,11 +6,6 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var cifras = Array.prototype.slice.call(sec.querySelectorAll('[data-cuenta]'));
-  // Fija el ancho de cada cifra final para que el conteo no mueva el texto.
-  cifras.forEach(function (el) {
-    el.style.minWidth = el.getBoundingClientRect().width + 'px';
-  });
-
   // Si la sección ya está a la vista al cargar, no se esconde (evita un parpadeo).
   var r = sec.getBoundingClientRect();
   if (r.top < window.innerHeight && r.bottom > 0) return;
@@ -19,6 +14,12 @@
   cifras.forEach(function (el) { el.textContent = '0'; });
 
   function contar() {
+    // Fija el ancho de cada cifra final para que el conteo no mueva el texto.
+    cifras.forEach(function (el) {
+      el.textContent = el.getAttribute('data-cuenta');
+      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      el.textContent = '0';
+    });
     var inicio = performance.now() + 600, dura = 1600;
     function paso(ahora) {
       var x = Math.max(0, Math.min(1, (ahora - inicio) / dura));
@@ -27,6 +28,7 @@
         el.textContent = String(Math.round((parseInt(el.getAttribute('data-cuenta'), 10) || 0) * t));
       });
       if (x < 1) requestAnimationFrame(paso);
+      else cifras.forEach(function (el) { el.style.minWidth = ''; });
     }
     requestAnimationFrame(paso);
   }
