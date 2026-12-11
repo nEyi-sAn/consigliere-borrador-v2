@@ -6,9 +6,9 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var cifras = Array.prototype.slice.call(sec.querySelectorAll('[data-cuenta]'));
+  // Fija el ancho de cada cifra final para que el conteo no mueva el texto.
   cifras.forEach(function (el) {
-    var fin = parseInt(el.getAttribute('data-cuenta'), 10) || 0;
-    el.style.minWidth = String(fin).length + 'ch';
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
   });
 
   // Si la sección ya está a la vista al cargar, no se esconde (evita un parpadeo).
