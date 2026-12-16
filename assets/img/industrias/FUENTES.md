@@ -11,7 +11,7 @@ Criterio: interiores, sin logos de empresas ni letreros que delaten país.
 | Química | industria-04-quimica.jpg | https://unsplash.com/photos/WB9HyqF8lKA |
 | Pesca y acuicultura | industria-05-pesca.jpg (recortada, sin las cajas de arriba) | Unsplash, serie de Bernd Dittrich en planta de proceso (elegida por Felipe el 16 dic; reemplaza a 27nBwvyOmno porque se veía sangre) |
 | Logística y transporte | industria-06-logistica.jpg | https://unsplash.com/photos/h2rWePLKxvs |
-| Salud | industria-07-salud.jpg | https://unsplash.com/photos/vfy71fExF7g |
+| Salud | industria-07-salud.jpg (recortada, letreros difuminados) | Pasillo elegido por Felipe el 16 dic (reemplaza a vfy71fExF7g, pabellón). Fuente exacta por confirmar |
 | Manufactura | industria-08-manufactura.jpg | https://unsplash.com/photos/mBXQCNKbq7E |
 
 Ojo: la de acero tiene un trabajador con texto en la chaqueta en el borde derecho; el encuadre de la web lo deja fuera, pero si se usa la foto completa hay que recortarlo.
