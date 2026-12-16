@@ -9,7 +9,7 @@ Criterio: interiores, sin logos de empresas ni letreros que delaten país.
 | Construcción y materiales | industria-02-construccion.jpg | https://unsplash.com/photos/uQGvhcQb5R8 |
 | Forestal, madera y papel | industria-03-forestal.jpg (recortada) | https://unsplash.com/photos/EFR6ICYBMN0 |
 | Química | industria-04-quimica.jpg | https://unsplash.com/photos/WB9HyqF8lKA |
-| Pesca y acuicultura | industria-05-pesca.jpg (recortada) | https://unsplash.com/photos/27nBwvyOmno |
+| Pesca y acuicultura | industria-05-pesca.jpg (recortada, sin las cajas de arriba) | Unsplash, serie de Bernd Dittrich en planta de proceso (elegida por Felipe el 16 dic; reemplaza a 27nBwvyOmno porque se veía sangre) |
 | Logística y transporte | industria-06-logistica.jpg | https://unsplash.com/photos/h2rWePLKxvs |
 | Salud | industria-07-salud.jpg | https://unsplash.com/photos/vfy71fExF7g |
 | Manufactura | industria-08-manufactura.jpg | https://unsplash.com/photos/mBXQCNKbq7E |
