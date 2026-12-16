@@ -375,6 +375,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 
 /* ===================== CÓMO FUNCIONA ===================== */
 
+
 /* ---------- Cómo funciona (mapa animado; lo controla flujo.js) ---------- */
 .flujo { background: var(--blanco); color: var(--tinta); }
 .flujo .contenedor { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 56px; }
@@ -534,3 +535,19 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 @media (prefers-reduced-motion: reduce) {
   .ia *, .ia *::after, .flujo-anillo { transition: none !important; animation: none !important; }
 }
+
+/* Dos escalas: en el paso 2 el mapa se abre al mundo (proveedores internacionales llegan a Chile) y vuelve a acercarse al sur (proveedores locales).
+   El zoom lo hace flujo.js cuadro a cuadro: escala exponencial, Concepción como punto fijo y una pausa con Chile entero. */
+.flujo-mundo { transform-box: view-box; transform-origin: 0 0; opacity: 0; pointer-events: none; }
+.flujo-esfera { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .28); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flujo-grat path { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flujo-paises path { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .22); stroke-width: .8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flujo-chile { fill: rgba(255, 255, 255, .55); stroke: var(--blanco); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flujo-orig circle, .flujo-hub-mundo { fill: var(--blanco); stroke: var(--blanco); stroke-width: 0; }
+.flujo-orig circle.toca { animation: toca .9s ease-out; }
+.flujo.anima .flujo-global path { transition: opacity .6s ease, stroke-dashoffset 0s linear .6s; }
+.flujo.anima[data-escala="mundo"] .flujo-global path { stroke-dashoffset: 0; opacity: .8; transition: stroke-dashoffset 1.6s cubic-bezier(.4, 0, .2, 1) 2.1s, opacity .4s ease 2.1s; }
+.flujo:not(.anima) .flujo-mundo { display: none; }
+@media (prefers-reduced-motion: reduce) { .flujo-mundo { display: none; } }
+/* Filas internacionales de la consola */
+.ia-nom small { margin-left: 8px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .5); vertical-align: .15em; }
