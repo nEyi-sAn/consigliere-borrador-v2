@@ -372,3 +372,165 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .piloto-dialog[open] { animation: none; }
   .impacto .impacto-an, .impacto .impacto-trazo, .impacto .impacto-fondo { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===================== CÓMO FUNCIONA ===================== */
+
+/* ---------- Cómo funciona (mapa animado; lo controla flujo.js) ---------- */
+.flujo { background: var(--blanco); color: var(--tinta); }
+.flujo .contenedor { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 56px; }
+.flujo-texto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 64px; row-gap: 20px; align-items: end; }
+.flujo-texto .etiqueta, .flujo h2 { grid-column: 1; }
+.flujo-pasos { grid-column: 2; grid-row: 1 / span 2; }
+.flujo-cierre { grid-column: 1 / -1; }
+.flujo-texto .etiqueta { color: var(--suave); }
+.flujo h2 { margin: 0; font-size: clamp(36px, 3.8vw, 52px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; max-width: 560px; }
+.flujo-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.flujo-pasos li { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; border-top: 2px solid var(--linea); cursor: default; transition: opacity .5s ease, border-color .5s ease; }
+.flujo.anima .flujo-pasos li.activo { border-top-color: var(--tinta); }
+.flujo-num { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; color: var(--suave); transition: color .5s ease; }
+.flujo-txt { font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -.01em; }
+.flujo-cierre { margin: 0; font-size: 26px; line-height: 1.2; color: var(--cuerpo); }
+
+.flujo-figura { margin: 0; position: relative; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-areas: "mapa ia" "leyenda ia"; align-items: center; column-gap: 48px; row-gap: 14px;
+  padding: 44px 56px 32px 32px; border-radius: 28px; background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy) 100%);
+  box-shadow: 0 40px 90px rgba(6, 36, 64, .22); }
+.flujo-mapa { width: auto; height: min(600px, 70vh); max-width: 100%; overflow: visible; }
+.flujo-regiones path { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .28); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.flujo-lineas path { fill: none; stroke: var(--blanco); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .55; }
+.flujo-entrega path { stroke-dasharray: .015 .035; opacity: .9; }
+.flujo-prov circle { fill: var(--blanco); opacity: .85; }
+.flujo-plantas rect { fill: var(--navy); stroke: var(--blanco); stroke-width: 2; }
+.flujo-hub circle { fill: var(--blanco); }
+.flujo-onda { fill: none !important; stroke: var(--blanco); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.flujo-rotulo { fill: var(--blanco); font-family: var(--mono); font-size: 15px; letter-spacing: .1em; text-transform: uppercase; }
+.flujo-leyenda { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+.flujo-leyenda span { display: inline-block; width: 10px; height: 10px; }
+.ley-planta { border: 2px solid var(--blanco); border-radius: 2px; }
+.ley-prov { margin-left: 14px; border-radius: 50%; background: var(--blanco); }
+
+/* Con JS: los tres pasos se encienden por turno, en loop */
+.flujo.anima .flujo-pasos li { opacity: .38; cursor: pointer; }
+.flujo.anima .flujo-pasos li.activo { opacity: 1; }
+.flujo.anima .flujo-pasos li.activo .flujo-num { color: var(--tinta); }
+.flujo.anima .flujo-lineas path { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.4, 0, .2, 1), opacity .4s ease; }
+.flujo.anima .flujo-entrega path { stroke-dasharray: .015 .035; stroke-dashoffset: 0; }
+.flujo.anima .flujo-prov circle { opacity: .3; transition: opacity .6s ease; }
+.flujo.anima .flujo-plantas rect { transition: fill .6s ease; }
+.flujo.anima[data-estado="1"] .flujo-pide path { stroke-dashoffset: 0; opacity: .8; }
+.flujo.anima[data-estado="1"] .flujo-plantas rect { fill: var(--blanco); }
+.flujo.anima[data-estado="1"] .flujo-onda { animation: onda 1.8s ease-out .9s infinite; }
+.flujo.anima[data-estado="2"] .flujo-pide path { stroke-dashoffset: 0; opacity: .25; }
+.flujo.anima[data-estado="2"] .flujo-busca path { stroke-dashoffset: 0; opacity: .7; }
+.flujo.anima[data-estado="2"] .flujo-prov circle { opacity: 1; transition-delay: .7s; }
+.flujo.anima[data-estado="3"] .flujo-busca path { stroke-dashoffset: 0; opacity: .18; }
+.flujo.anima[data-estado="3"] .flujo-prov circle { opacity: .55; }
+.flujo.anima[data-estado="3"] .flujo-entrega path { opacity: .95; animation: recorre 2.4s linear infinite; }
+.flujo.anima[data-estado="3"] .flujo-plantas rect { fill: var(--blanco); transition-delay: .8s; }
+@keyframes onda { from { transform: scale(1); opacity: .8; } to { transform: scale(3.2); opacity: 0; } }
+@keyframes recorre { from { stroke-dashoffset: .05; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 999px) {
+  .flujo .contenedor { gap: 40px; padding-top: 88px; padding-bottom: 88px; }
+  .flujo-texto { grid-template-columns: 1fr; }
+  .flujo-pasos { grid-column: 1; grid-row: auto; }
+  .flujo-figura { grid-template-columns: 1fr; grid-template-areas: "mapa" "leyenda" "ia"; padding: 32px 24px 28px; row-gap: 22px; }
+  .flujo-mapa { height: min(520px, 62vh); }
+}
+@media (max-width: 720px) {
+  .flujo-txt { font-size: 16px; }
+  .flujo-pasos { grid-template-columns: 1fr; gap: 14px; }
+  .flujo-cierre { font-size: 24px; }
+  .flujo-figura { padding: 28px 16px 20px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flujo.anima .flujo-lineas path, .flujo.anima .flujo-prov circle, .flujo.anima .flujo-plantas rect { transition: none; }
+  .flujo.anima .flujo-onda, .flujo.anima .flujo-entrega path { animation: none !important; }
+}
+
+/* Cámara: una vez por vuelta se acerca a Concepción y se abre al sur completo mientras se trazan los pedidos (lo marca flujo.js) */
+.flujo-camara { transform-box: view-box; transform-origin: 0 0; }
+.flujo.anima .flujo-camara { transition: transform 2.2s cubic-bezier(.45, .05, .2, 1); }
+.flujo.anima[data-camara="cerca"] .flujo-camara { transform: translate(229.5px, 500px) scale(1.7) translate(-160px, -330px); }
+.flujo.anima[data-camara="lejos"] .flujo-camara { transform: none; }
+/* Las líneas se trazan recién cuando la cámara empieza a abrirse */
+.flujo.anima[data-camara="lejos"] .flujo-lineas path { transition-delay: .1s; }
+.flujo.anima[data-camara="cerca"] .flujo-lineas path { transition-duration: 1s; }
+@media (prefers-reduced-motion: reduce) {
+  .flujo.anima .flujo-camara { transition: none; transform: none !important; }
+}
+
+/* Ventana de la cámara: ocupa todo el ancho del panel y funde los bordes */
+.flujo-ventana { width: 100%; display: flex; justify-content: center; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect; }
+.flujo.anima .flujo-mapa { overflow: visible; }
+
+/* Ventana del mapa dentro del panel ancho */
+.flujo-ventana { grid-area: mapa; }
+.flujo-leyenda { grid-area: leyenda; justify-content: center; }
+
+/* Consola de la IA: un caso concreto de la plataforma (pedido, búsqueda, comparación, recomendación y orden).
+   Las barras son ilustrativas: no muestran precios ni plazos reales. La anima flujo.js con data-ia. */
+.ia { grid-area: ia; align-self: center; position: relative; min-height: 440px; padding: 28px 28px 22px; border-radius: 20px;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .14); color: var(--blanco); display: flex; flex-direction: column; gap: 16px; }
+.ia-cab { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.ia-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--blanco); opacity: .5; }
+.flujo.anima[data-ia="busca"] .ia-punto, .flujo.anima[data-ia="compara"] .ia-punto { animation: latido 1s ease-in-out infinite; opacity: 1; }
+.ia-pedido { margin: 0; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; min-height: 1.2em; }
+.ia-cursor { display: inline-block; width: 2px; height: .95em; margin-left: 3px; vertical-align: -.1em; background: var(--blanco); opacity: 0; }
+.flujo.anima[data-ia="pedido"] .ia-cursor { animation: parpadea .9s steps(1) infinite; }
+.ia-tags { display: flex; gap: 8px; }
+.ia-tags span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .85); }
+.ia-estado { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: rgba(255, 255, 255, .6); min-height: 1.4em; transition: opacity .3s ease; }
+.ia-tabla { --fila: 40px; transition: opacity .5s ease; }
+.ia-ejes, .ia-lista li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) auto; align-items: center; column-gap: 14px; }
+.ia-ejes .ia-hueco { visibility: hidden; }
+.ia-ejes { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .45); padding: 0 12px 8px; }
+.ia-lista { list-style: none; margin: 0; padding: 0; position: relative; height: calc(var(--fila) * 5); }
+.ia-lista li { position: absolute; left: 0; right: 0; top: calc(var(--pos, 0) * var(--fila)); height: calc(var(--fila) - 6px); padding: 0 12px; border-radius: 10px;
+  opacity: 0; transform: translateX(12px); transition: top .9s cubic-bezier(.45, .05, .2, 1), opacity .45s ease, transform .45s ease, background .5s ease; }
+.ia-lista li.visto { opacity: 1; transform: none; }
+.ia-nom { font-size: 15px; font-weight: 500; }
+.ia-barras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ia-barras i { display: block; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); position: relative; overflow: hidden; }
+.ia-barras i::after { content: ""; position: absolute; inset: 0; background: var(--blanco); transform-origin: left; transform: scaleX(0); transition: transform .9s cubic-bezier(.4, 0, .2, 1) .25s; }
+.ia-lista li.visto .ia-barras i::after { transform: scaleX(var(--v)); }
+.ia-reco { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--blanco); color: var(--navy); opacity: 0; transform: scale(.8); transition: opacity .4s ease .5s, transform .4s ease .5s; }
+.flujo.anima[data-ia="compara"] .ia-lista li:not(.gana), .flujo.anima[data-ia="oc"] .ia-lista li:not(.gana) { opacity: .35; }
+.flujo.anima[data-ia="compara"] .ia-lista li.gana, .flujo.anima[data-ia="oc"] .ia-lista li.gana { background: rgba(255, 255, 255, .1); }
+.flujo.anima[data-ia="compara"] .ia-lista li.gana .ia-reco, .flujo.anima[data-ia="oc"] .ia-lista li.gana .ia-reco { opacity: 1; transform: none; }
+.ia-oc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; position: absolute; left: 28px; right: 28px; bottom: 26px; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.ia-oc li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: rgba(255, 255, 255, .4); transition: color .5s ease; }
+.ia-oc li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .35); box-sizing: border-box; transition: background .4s ease, border-color .4s ease; }
+.ia-oc li.listo { color: var(--blanco); }
+.ia-oc li.listo::before { background: var(--blanco); border-color: var(--blanco); box-shadow: inset 0 0 0 3px var(--navy); }
+.flujo.anima[data-ia="oc"] .ia-oc { opacity: 1; }
+.flujo.anima[data-ia="oc"] .ia-lista li:not(.gana) { opacity: 0; }
+.flujo.anima[data-ia="oc"] .ia-ejes { opacity: 0; }
+.ia-nota { margin: auto 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .35); }
+/* Sin JS: la consola muestra el caso resuelto */
+.flujo:not(.anima) .ia-lista li { opacity: 1; transform: none; }
+.flujo:not(.anima) .ia-lista li .ia-barras i::after { transform: scaleX(var(--v)); }
+.flujo:not(.anima) .ia-lista li.gana .ia-reco { opacity: 1; transform: none; }
+
+/* El mapa acompaña a la consola: cada proveedor consultado destella y, al comparar, quedan apagados los descartados */
+.flujo-prov circle { stroke: var(--blanco); stroke-width: 0; }
+.flujo-prov circle.toca { animation: toca .9s ease-out; }
+.flujo-anillo { fill: none; stroke: var(--blanco); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .6s ease, transform .6s ease; }
+.flujo.anima[data-ia="compara"] .flujo-prov circle:not(.gana), .flujo.anima[data-estado="3"] .flujo-prov circle:not(.gana) { opacity: .14; transition-delay: 0s; }
+.flujo.anima[data-ia="compara"] .flujo-prov .gana, .flujo.anima[data-estado="3"] .flujo-prov .gana { opacity: 1; }
+.flujo.anima[data-ia="compara"] .flujo-anillo, .flujo.anima[data-estado="3"] .flujo-anillo { opacity: .9; transform: scale(1); }
+@keyframes toca { from { stroke-width: 0; stroke-opacity: .9; } to { stroke-width: 22; stroke-opacity: 0; } }
+@keyframes latido { 50% { opacity: .25; } }
+@keyframes parpadea { 50% { opacity: 1; } }
+
+@media (max-width: 720px) {
+  .ia { min-height: 400px; padding: 22px 18px 18px; }
+  .ia-oc { left: 18px; right: 18px; }
+  .ia-barras { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia *, .ia *::after, .flujo-anillo { transition: none !important; animation: none !important; }
+}
