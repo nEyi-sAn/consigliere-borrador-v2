@@ -68,6 +68,10 @@
       if (!t) return;
       ev.preventDefault();
       abrir(t.getAttribute('data-cta') || 'sin-origen');
+      // Páginas por industria: el botón deja escrita la familia en "¿Qué necesitas cotizar?"
+      var detalle = t.getAttribute('data-detalle');
+      var caja = form.querySelector('textarea[name="detalle"]');
+      if (detalle && caja && (!caja.value || /: $/.test(caja.value))) caja.value = detalle;
     });
     // Enlace directo: consiglieremro.cl/#pedir-piloto o /#pedir-cotizacion abre su ventana.
     if (location.hash === '#' + cfg.id) abrir('enlace-directo');

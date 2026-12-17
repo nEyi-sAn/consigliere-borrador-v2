@@ -551,3 +551,13 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 @media (prefers-reduced-motion: reduce) { .flujo-mundo { display: none; } }
 /* Filas internacionales de la consola */
 .ia-nom small { margin-left: 8px; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .5); vertical-align: .15em; }
+
+/* Enlace a la página propia de cada industria (tarjeta de la sección Industrias) */
+.ind-tarjeta .ind-ver { align-self: flex-start; margin-top: 4px; color: var(--blanco); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .4); padding-bottom: 2px; }
+.ind-tarjeta .ind-ver:hover { border-bottom-color: var(--amarillo); }
+
+/* Industrias: el nombre lleva a la página de la industria */
+.ind-lista button[data-href] { cursor: pointer; }
+.ind-lista button[data-href][aria-selected="true"] .nombre::after { content: " →"; font-weight: 400; color: var(--suave); }
+.ind-tarjeta h3 a { color: inherit; text-decoration: none; }
+.ind-tarjeta h3 a:hover { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--amarillo); text-underline-offset: 4px; }
