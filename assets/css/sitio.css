@@ -6,6 +6,7 @@
 @font-face { font-family: "JetBrains Mono"; src: url("../fuentes/jetbrains-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
 :root {
+  --z: 1;  /* escala del sitio en pantallas bajas (ver final del archivo) */
   --navy: #062440;
   --navy-900: #063b68;
   --navy-950: #032a49;
@@ -89,7 +90,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .microcopia { margin: 0; font-size: 13.5px; color: var(--texto-suave); }
 
 .portada-video { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-end; }
-.recuadro { position: relative; width: 100%; max-width: clamp(460px, calc(100svh - 300px), 600px); aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden;
+.recuadro { position: relative; width: 100%; max-width: clamp(460px, calc(100svh / var(--z) - 300px), 600px); aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 40px 90px rgba(2, 12, 24, .5); background: #04182b; }
 .recuadro video { width: 100%; height: 100%; object-fit: cover; }
 
@@ -105,7 +106,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 
 /* En escritorio la portada (con la franja) ocupa justo el alto de la ventana. */
 @media (min-width: 1000px) and (min-height: 680px) {
-  .portada { min-height: 100vh; min-height: 100svh; }
+  .portada { min-height: calc(100vh / var(--z)); min-height: calc(100svh / var(--z)); }
 }
 
 /* ---------- Industrias ---------- */
@@ -395,7 +396,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .flujo-figura { margin: 0; position: relative; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-areas: "mapa ia" "leyenda ia"; align-items: center; column-gap: 48px; row-gap: 14px;
   padding: 44px 56px 32px 32px; border-radius: 28px; background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy) 100%);
   box-shadow: 0 40px 90px rgba(6, 36, 64, .22); }
-.flujo-mapa { width: auto; height: min(600px, 70vh); max-width: 100%; overflow: visible; }
+.flujo-mapa { width: auto; height: min(600px, calc(70vh / var(--z))); max-width: 100%; overflow: visible; }
 .flujo-regiones path { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .28); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .flujo-lineas path { fill: none; stroke: var(--blanco); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .55; }
 .flujo-entrega path { stroke-dasharray: .015 .035; opacity: .9; }
@@ -435,7 +436,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .flujo-texto { grid-template-columns: 1fr; }
   .flujo-pasos { grid-column: 1; grid-row: auto; }
   .flujo-figura { grid-template-columns: 1fr; grid-template-areas: "mapa" "leyenda" "ia"; padding: 32px 24px 28px; row-gap: 22px; }
-  .flujo-mapa { height: min(520px, 62vh); }
+  .flujo-mapa { height: min(520px, calc(62vh / var(--z))); }
 }
 @media (max-width: 720px) {
   .flujo-txt { font-size: 16px; }
@@ -561,3 +562,11 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .ind-lista button[data-href][aria-selected="true"] .nombre::after { content: " →"; font-weight: 400; color: var(--suave); }
 .ind-tarjeta h3 a { color: inherit; text-decoration: none; }
 .ind-tarjeta h3 a:hover { color: var(--blanco); text-decoration: underline; text-decoration-color: var(--amarillo); text-underline-offset: 4px; }
+
+
+/* Computadores con pantalla baja (Windows con escala 125-150 %, notebooks 1366×768, MacBook):
+   todo el sitio se reduce en proporción, como verlo al 90/80/72 % en el navegador.
+   Las alturas con vh se dividen por --z para seguir ocupando la pantalla completa. */
+@media (min-width: 1000px) and (max-height: 860px) { :root { --z: .9; } html { zoom: var(--z); } }
+@media (min-width: 1000px) and (max-height: 780px) { :root { --z: .8; } }
+@media (min-width: 1000px) and (max-height: 700px) { :root { --z: .72; } }

@@ -33,7 +33,7 @@ section[id] { scroll-margin-top: 96px; }
 .familias { background: var(--blanco); border-top: 1px solid var(--linea); }
 .familias > .contenedor { padding-top: 104px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 56px; }
 .fam-cuerpo-grid { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-.fam-visor { flex: 1 1 520px; min-width: 0; position: sticky; top: 112px; height: min(620px, calc(100vh - 150px)); border-radius: 24px; overflow: hidden; background: var(--fondo-claro); }
+.fam-visor { flex: 1 1 520px; min-width: 0; position: sticky; top: 112px; height: min(620px, calc(100vh / var(--z, 1) - 150px)); border-radius: 24px; overflow: hidden; background: var(--fondo-claro); }
 .fam-vista { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
 .fam-vista.activa { opacity: 1; }
 .fam-vista .fam-foto { width: 100%; height: 100%; object-fit: cover; }

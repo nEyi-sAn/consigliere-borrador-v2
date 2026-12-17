@@ -17,7 +17,7 @@
     // Fija el ancho de cada cifra final para que el conteo no mueva el texto.
     cifras.forEach(function (el) {
       el.textContent = el.getAttribute('data-cuenta');
-      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      el.style.minWidth = (el.getBoundingClientRect().width / (el.currentCSSZoom || 1)) + 'px';
       el.textContent = '0';
     });
     var inicio = performance.now() + 600, dura = 1600;
