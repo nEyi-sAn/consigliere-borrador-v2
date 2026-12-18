@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=24" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=25" />
 </head>
 <body>
   <!-- Barra fija: aparece al bajar, cuando la cabecera de la portada sale de la pantalla (la controla barra.js) -->
@@ -528,6 +528,50 @@
       </div>
     </section>
 
+    <!-- ===================== PILOTO ===================== -->
+    <section id="piloto" class="piloto" aria-labelledby="piloto-sec-titulo" data-piloto>
+      <div class="contenedor">
+        <div class="seccion-cabeza">
+          <div>
+            <p class="etiqueta">Piloto de 60 días</p>
+            <h2 id="piloto-sec-titulo">Valida antes de escalar. <span class="serif">Sin compromiso de largo plazo.</span></h2>
+          </div>
+          <p class="intro">Partimos con 2 o 3 categorías donde el tail spend te está pasando la cuenta. Alcance, KPIs y salida quedan definidos desde el día uno.</p>
+        </div>
+
+        <div class="pl-linea">
+          <div class="pl-barra" aria-hidden="true"><span class="pl-avance"></span></div>
+          <ol class="pl-hitos">
+            <li class="pl-hito">
+              <span class="pl-dia">Día 1</span>
+              <h3>Alcance</h3>
+              <p>Elegimos las categorías críticas y los dolores operativos reales.</p>
+            </li>
+            <!-- VERIFICAR CON GIANFRANCO: "15 días" de implementación (sale del sitio actual, sin respaldo confirmado). -->
+            <li class="pl-hito">
+              <span class="pl-dia">Día 15</span>
+              <h3>Implementación</h3>
+              <p>Configuramos el proceso inicial y lo dejamos andando.</p>
+            </li>
+            <li class="pl-hito">
+              <span class="pl-dia">Día 15 al 60</span>
+              <h3>Medición</h3>
+              <p>Tiempo, ahorro, urgencias y trazabilidad, contra tu línea base.</p>
+            </li>
+            <li class="pl-hito">
+              <span class="pl-dia">Día 60</span>
+              <h3>Decisión</h3>
+              <p>Si el modelo no cumple, vuelves atrás sin bloqueo.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="pl-cierre">
+          <a class="boton boton-oscuro" data-cta="piloto-seccion" data-abrir-piloto href="#pedir-piloto">Solicita tu piloto de 60 días <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== CONTACTO ===================== -->
     <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
       <div class="contenedor">
@@ -651,5 +695,6 @@
   <script src="formularios.js?v=3" defer></script>
   <script src="assets/js/industrias.js?v=2" defer></script>
   <script src="assets/js/flujo.js?v=2" defer></script>
+  <script src="assets/js/piloto-linea.js?v=1" defer></script>
 </body>
 </html>
