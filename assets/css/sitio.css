@@ -53,7 +53,7 @@ button { font: inherit; }
 .portada { position: relative; overflow: hidden; color: var(--blanco); background: var(--navy); display: flex; flex-direction: column; }
 .portada::before { content: ""; position: absolute; inset: 0; background: rgba(4, 24, 43, .30); z-index: 1; pointer-events: none; }
 .portada > * { position: relative; z-index: 2; }
-.portada > .portada-fondo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.portada .portada-fondo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 
 .portada-cuerpo { flex: 1; width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen) 28px; display: flex; flex-direction: column; }
 
@@ -147,7 +147,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 /* ---------- Impacto (cifras) ---------- */
 .impacto { position: relative; overflow: hidden; color: var(--blanco); background: var(--navy); }
 .impacto::before { content: ""; position: absolute; inset: 0; background: rgba(4, 24, 43, .55); z-index: 1; pointer-events: none; }
-.impacto > .impacto-fondo { position: absolute; inset: -4% 0; z-index: 0; width: 100%; height: 108%; max-width: none; object-fit: cover; }
+.impacto .impacto-fondo { position: absolute; inset: -4% 0; z-index: 0; width: 100%; height: 108%; max-width: none; object-fit: cover; }
 .impacto .contenedor { position: relative; z-index: 2; padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 56px; }
 .impacto-cabeza { display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end; }
 .impacto-titular { flex: 1 1 620px; display: flex; flex-direction: column; gap: 20px; }
@@ -655,3 +655,6 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 
 /* Franja de clientes repetida antes de Contacto */
 .franja-cierre { background: var(--navy-980); border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, .08); padding: 34px 0; }
+
+/* Textura: en celular se usa una versión vertical con perforaciones del mismo tamaño que en escritorio */
+.portada > picture, .impacto > picture, .legal-cabeza > picture { display: contents; }

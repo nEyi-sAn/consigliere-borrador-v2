@@ -22,8 +22,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=27" />
+  <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" media="(min-width: 721px)" />
+  <link rel="preload" href="assets/img/textura-chapa-movil.jpg" as="image" media="(max-width: 720px)" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=28" />
 </head>
 <body>
   <!-- Barra fija: aparece al bajar, cuando la cabecera de la portada sale de la pantalla (la controla barra.js) -->
@@ -46,7 +47,7 @@
 
     <!-- ===================== PORTADA ===================== -->
     <section id="inicio" class="portada">
-      <img class="portada-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" />
+      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg" /><img class="portada-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" /></picture>
 
       <div class="portada-cuerpo">
         <header class="cabecera" data-cabecera>
@@ -365,7 +366,7 @@
 
     <!-- ===================== IMPACTO ===================== -->
     <section id="impacto" class="impacto" aria-labelledby="impacto-titulo" data-impacto>
-      <img class="impacto-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg" /><img class="impacto-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" loading="lazy" /></picture>
       <div class="contenedor">
         <div class="impacto-cabeza">
           <div class="impacto-titular">
