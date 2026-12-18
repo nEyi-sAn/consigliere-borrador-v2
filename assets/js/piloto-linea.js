@@ -10,6 +10,6 @@
     entradas.forEach(function (e) {
       if (e.isIntersecting) { sec.classList.add('pl-visible'); obs.disconnect(); }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.3 });
   obs.observe(sec);
 })();

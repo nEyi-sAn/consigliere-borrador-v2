@@ -615,42 +615,50 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .eq-cita .eq-foto { width: 112px; }
 }
 
-/* ===== Piloto de 60 días: línea de tiempo ===== */
+/* ===== Piloto de 60 días: línea de tiempo (barra gruesa numerada) ===== */
 .piloto { background: var(--fondo-claro); color: var(--tinta); }
 .piloto .contenedor { padding-top: 112px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 64px; }
 .piloto h2 .serif { display: block; padding-top: 4px; }
-.pl-linea { position: relative; padding-top: 34px; }
-.pl-barra { position: absolute; top: 40px; left: 0; right: 0; height: 2px; background: var(--linea); }
-.pl-avance { display: block; height: 100%; width: 100%; background: var(--amarillo); transform-origin: left; }
-.pl-hitos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-.pl-hito { position: relative; display: flex; flex-direction: column; gap: 10px; padding-top: 34px; }
-.pl-hito::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--amarillo); box-shadow: 0 0 0 6px var(--fondo-claro); }
-.pl-dia { font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.pl-linea { position: relative; }
+.pl-barra { position: absolute; top: 23px; left: 0; right: 0; height: 10px; border-radius: 10px; background: rgba(6, 36, 64, .08); }
+.pl-avance { display: block; height: 100%; width: 100%; border-radius: 10px; background: linear-gradient(90deg, #ffd84d, var(--amarillo) 60%, #f5a400); transform-origin: left; }
+.pl-hitos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: hito; }
+.pl-hito { position: relative; padding-top: 88px; counter-increment: hito; }
+.pl-hito::before { content: counter(hito); position: absolute; top: 0; left: 0; width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--amarillo);
+  font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1;
+  box-shadow: 0 0 0 6px var(--fondo-claro), 0 10px 24px rgba(6, 36, 64, .25); }
+.pl-tarj { height: 100%; padding: 24px; border-radius: 20px; background: var(--blanco); box-shadow: 0 12px 32px rgba(6, 36, 64, .08);
+  display: flex; flex-direction: column; gap: 10px; }
+.pl-dia { font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
 .pl-hito h3 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
-.pl-hito p { margin: 0; color: var(--cuerpo); line-height: 1.55; max-width: 260px; }
+.pl-hito p { margin: 0; color: var(--cuerpo); line-height: 1.55; }
 .pl-cierre { display: flex; }
-/* Animación al entrar en pantalla (solo si piloto-linea.js la activa) */
-.piloto.pl-anima .pl-avance { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.4, 0, .2, 1); }
-.piloto.pl-anima .pl-hito { opacity: .35; transition: opacity .5s ease; }
-.piloto.pl-anima .pl-hito::before { background: var(--linea); transition: background .5s ease; }
-.piloto.pl-visible .pl-avance { transform: scaleX(1); }
-.piloto.pl-visible .pl-hito { opacity: 1; }
-.piloto.pl-visible .pl-hito::before { background: var(--amarillo); }
-.piloto.pl-visible .pl-hito:nth-child(2), .piloto.pl-visible .pl-hito:nth-child(2)::before { transition-delay: .4s; }
-.piloto.pl-visible .pl-hito:nth-child(3), .piloto.pl-visible .pl-hito:nth-child(3)::before { transition-delay: .8s; }
-.piloto.pl-visible .pl-hito:nth-child(4), .piloto.pl-visible .pl-hito:nth-child(4)::before { transition-delay: 1.2s; }
+/* Animación al entrar en pantalla (solo si piloto-linea.js la activa; sin movimiento si el sistema lo pide).
+   La barra se llena en 2,4 s y cada número hace "pop" justo cuando la barra llega a él; luego entra su tarjeta. */
+.piloto.pl-anima .pl-avance { transform: scaleX(0); }
+.piloto.pl-anima .pl-hito::before { transform: scale(.4); opacity: 0; }
+.piloto.pl-anima .pl-tarj { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+.piloto.pl-visible .pl-avance { transform: none; transition: transform 2.4s cubic-bezier(.45, 0, .25, 1); }
+.piloto.pl-visible .pl-hito::before { transform: none; opacity: 1; transition: transform .6s cubic-bezier(.34, 1.7, .64, 1) var(--pl-t, 0s), opacity .3s ease var(--pl-t, 0s); animation: pl-pulso 1s ease-out calc(var(--pl-t, 0s) + .2s) 1 both; }
+.piloto.pl-visible .pl-tarj { opacity: 1; transform: none; filter: none;
+  transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .8s cubic-bezier(.16, 1, .3, 1), filter .8s ease; transition-delay: calc(var(--pl-t, 0s) + .15s); }
+.pl-hito:nth-child(1) { --pl-t: .05s; }
+.pl-hito:nth-child(2) { --pl-t: .65s; }
+.pl-hito:nth-child(3) { --pl-t: 1.25s; }
+.pl-hito:nth-child(4) { --pl-t: 1.85s; }
+@keyframes pl-pulso {
+  0% { box-shadow: 0 0 0 6px var(--fondo-claro), 0 0 0 6px rgba(255, 196, 0, .7), 0 10px 24px rgba(6, 36, 64, .25); }
+  100% { box-shadow: 0 0 0 6px var(--fondo-claro), 0 0 0 22px rgba(255, 196, 0, 0), 0 10px 24px rgba(6, 36, 64, .25); }
+}
 @media (max-width: 860px) {
   .piloto .contenedor { padding-top: 80px; padding-bottom: 88px; gap: 48px; }
-  .pl-linea { padding-top: 0; padding-left: 34px; }
-  .pl-barra { top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; }
+  .pl-barra { top: 0; bottom: 0; left: 17px; right: auto; width: 10px; height: auto; }
   .pl-avance { transform-origin: top; }
   .piloto.pl-anima .pl-avance { transform: scaleY(0); }
-  .piloto.pl-visible .pl-avance { transform: scaleY(1); }
-  .pl-hitos { grid-template-columns: 1fr; gap: 36px; }
-  .pl-hito { padding-top: 0; }
-  .pl-hito::before { top: 4px; left: -34px; }
-  .pl-hito p { max-width: none; }
+  .pl-hitos { grid-template-columns: 1fr; gap: 20px; }
+  .pl-hito { padding: 0 0 0 64px; }
+  .pl-hito::before { top: 20px; width: 44px; height: 44px; font-size: 22px; box-shadow: 0 0 0 5px var(--fondo-claro), 0 8px 18px rgba(6, 36, 64, .25); }
 }
 
 /* Franja de clientes repetida antes de Contacto */
