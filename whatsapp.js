@@ -19,7 +19,8 @@
     caso:     'Hola Consigliere MRO, tenemos compras urgentes como las del ejemplo y quiero revisarlas.',
     modelos:  'Hola Consigliere MRO, quiero saber qué modelo de trabajo nos conviene.',
     piloto:   'Hola Consigliere MRO, quiero evaluar un piloto de 60 días.',
-    contacto: 'Hola Consigliere MRO, quiero agendar un diagnóstico de Tail Spend MRO.'
+    industrias: 'Hola Consigliere MRO, quiero saber cómo trabajan con empresas de mi industria.',
+    contacto: 'Hola Consigliere MRO, quiero evaluar un piloto de 60 días.'
   };
 
   function enlace(texto) {

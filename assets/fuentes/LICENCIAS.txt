@@ -1,0 +1,3 @@
+Fuentes con licencia SIL Open Font License 1.1 (uso comercial permitido).
+Inter: The Inter Project Authors. Instrument Serif: The Instrument Serif Project Authors. JetBrains Mono: The JetBrains Mono Project Authors.
+Obtenidas de los paquetes Fontsource (npm). Texto completo de la licencia: https://openfontlicense.org
