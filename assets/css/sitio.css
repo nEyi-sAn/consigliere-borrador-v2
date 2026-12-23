@@ -731,3 +731,58 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 .cinta-sep { width: 6px; height: 6px; background: var(--amarillo); transform: rotate(45deg); }
 @media (max-width: 720px) { .cinta { padding: 14px 0; } .cinta-pista li { margin-right: 22px; } }
 @media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
+
+/* ---------- Menú para celular (lo arma assets/js/menu-movil.js) ---------- */
+.mm-boton, .mm-panel, .mm-velo { display: none; }
+@media (max-width: 720px) {
+  .tiene-menu-movil { justify-content: flex-start; gap: 10px; }
+  .tiene-menu-movil > .boton-chico { margin-left: auto; }
+  .mm-boton { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 46px; height: 46px; padding: 0; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .06); color: var(--blanco); cursor: pointer; }
+  .mm-boton:focus-visible, .mm-cerrar:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; }
+  .mm-lineas { display: grid; gap: 4px; width: 18px; }
+  .mm-lineas span { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+  .mm-lineas span:nth-child(2) { width: 70%; justify-self: end; }
+  .mm-panel:not([hidden]), .mm-velo:not([hidden]) { display: block; }
+  .mm-velo { position: fixed; inset: 0; z-index: 1190; background: rgba(2, 12, 24, .55); opacity: 0; transition: opacity .3s ease; }
+  .mm-abierto .mm-velo { opacity: 1; }
+  .mm-abierto, .mm-abierto body { overflow: hidden; }
+  .mm-panel { position: fixed; z-index: 1200; color: var(--blanco); font-family: var(--sans); }
+  .mm-cabeza { display: flex; align-items: center; justify-content: space-between; }
+  .mm-titulo { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); }
+  .mm-cerrar { position: relative; width: 46px; height: 46px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: inherit; cursor: pointer; }
+  .mm-cerrar span::before, .mm-cerrar span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+  .mm-cerrar span::before { transform: translate(-50%, -50%) rotate(45deg); }
+  .mm-cerrar span::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .mm-enlaces { display: flex; flex-direction: column; }
+  .mm-enlaces a { display: flex; align-items: baseline; gap: 14px; color: inherit; text-decoration: none; }
+  .mm-num { font-family: var(--mono); font-size: 12px; color: var(--amarillo); }
+  .mm-texto { flex: 1; }
+  .mm-flecha { opacity: .5; transition: transform .2s ease, opacity .2s ease; }
+  .mm-enlaces a:hover .mm-flecha, .mm-enlaces a:focus-visible .mm-flecha { opacity: 1; transform: translateX(4px); }
+  .mm-enlaces a[aria-current] .mm-texto { color: var(--amarillo); }
+  .mm-piloto { width: 100%; justify-content: center; }
+
+  /* Panel a pantalla completa con chapa */
+  .mm-panel { inset: 0; display: none; flex-direction: column; padding: 22px var(--margen) 28px; overflow-y: auto;
+    background: linear-gradient(rgba(4, 24, 43, .55), rgba(4, 24, 43, .78)), url("../img/textura-chapa-movil.jpg?v=3") center / 430px auto var(--navy);
+    opacity: 0; transform: translateY(-12px); transition: opacity .3s ease, transform .3s ease; }
+  .mm-panel:not([hidden]) { display: flex; }
+  .mm-abierto .mm-panel { opacity: 1; transform: none; }
+  .mm-velo:not([hidden]) { display: none; }
+  .mm-enlaces { margin-top: 36px; }
+  .mm-enlaces a { padding: 14px 0; font-size: 30px; font-weight: 700; letter-spacing: -.02em; border-bottom: 1px solid rgba(255, 255, 255, .12);
+    opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .35s ease; }
+  .mm-abierto .mm-enlaces a { opacity: 1; transform: none; }
+  .mm-abierto .mm-enlaces a:nth-child(2) { transition-delay: .04s; }
+  .mm-abierto .mm-enlaces a:nth-child(3) { transition-delay: .08s; }
+  .mm-abierto .mm-enlaces a:nth-child(4) { transition-delay: .12s; }
+  .mm-abierto .mm-enlaces a:nth-child(5) { transition-delay: .16s; }
+  .mm-abierto .mm-enlaces a:nth-child(6) { transition-delay: .2s; }
+  .mm-enlaces a[aria-current] .mm-texto { font-family: var(--serif); font-style: italic; font-weight: 400; }
+  .mm-pie { margin-top: auto; padding-top: 28px; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) {
+  .mm-panel, .mm-velo, .mm-enlaces a { transition: none !important; }
+}
+
