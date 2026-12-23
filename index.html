@@ -22,9 +22,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="apple-touch-icon" href="favicon-32.png" />
   <link rel="preload" href="assets/fuentes/inter-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/img/textura-chapa.jpg" as="image" media="(min-width: 721px)" />
-  <link rel="preload" href="assets/img/textura-chapa-movil.jpg" as="image" media="(max-width: 720px)" />
-  <link rel="stylesheet" href="assets/css/sitio.css?v=31" />
+  <link rel="preload" href="assets/img/textura-chapa.jpg?v=2" as="image" media="(min-width: 721px)" />
+  <link rel="preload" href="assets/img/textura-chapa-movil.jpg?v=2" as="image" media="(max-width: 720px)" />
+  <link rel="stylesheet" href="assets/css/sitio.css?v=32" />
 </head>
 <body>
   <!-- Barra fija: aparece al bajar, cuando la cabecera de la portada sale de la pantalla (la controla barra.js) -->
@@ -39,6 +39,7 @@
         <a href="#equipo">Equipo</a>
         <a href="biblioteca.html">Biblioteca</a>
         <a href="#contacto">Contacto</a>
+        <a href="inversionistas.html">Inversionistas</a>
       </nav>
       <a class="boton boton-chico" data-cta="piloto-barra" data-abrir-piloto href="#pedir-piloto">Piloto de 60 días</a>
     </div>
@@ -47,7 +48,7 @@
 
     <!-- ===================== PORTADA ===================== -->
     <section id="inicio" class="portada">
-      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg" /><img class="portada-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" /></picture>
+      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg?v=2" /><img class="portada-fondo" src="assets/img/textura-chapa.jpg?v=2" alt="" aria-hidden="true" /></picture>
 
       <div class="portada-cuerpo">
         <header class="cabecera" data-cabecera>
@@ -60,6 +61,7 @@
             <a href="#equipo">Equipo</a>
             <a href="biblioteca.html">Biblioteca</a>
             <a href="#contacto">Contacto</a>
+            <a href="inversionistas.html">Inversionistas</a>
           </nav>
           <a class="boton boton-chico" data-cta="piloto-menu" data-abrir-piloto href="#pedir-piloto">Piloto de 60 días</a>
         </header>
@@ -92,10 +94,12 @@
       <div class="franja" role="region" aria-label="Algunos de nuestros clientes">
         <div class="franja-ventana">
           <ul class="franja-pista">
-            <li><img src="assets/img/clientes/cap.png" alt="Siderúrgica Huachipato (Grupo CAP)" style="--alto:38px" /></li>
+            <li><span class="pendiente">Siderúrgica Huachipato · logo por recibir</span></li>
+            <li><span class="pendiente">Cementos Bío Bío · logo por recibir</span></li>
+            <li><span class="pendiente">Clínica Hacienda San Clemente · logo por recibir</span></li>
+            <li><span class="pendiente">Grupo Mazal · logo por recibir</span></li>
             <li><img src="assets/img/clientes/integrachile.png" alt="Integra Chile" style="--alto:28px" /></li>
             <li><img src="assets/img/clientes/blumar.png" alt="Blumar" style="--alto:28px" /></li>
-            <li><img src="assets/img/clientes/vitapro.png" alt="Vitapro" style="--alto:26px" /></li>
             <li><img src="assets/img/clientes/inchalam.png" alt="Inchalam" style="--alto:26px" /></li>
             <li><img src="assets/img/clientes/transportes-puelche.png" alt="Transportes Puelche" style="--alto:34px" /></li>
             <li><img src="assets/img/clientes/clinica-biobio.png" alt="Clínica Biobío" style="--alto:34px" /></li>
@@ -106,10 +110,12 @@
             <li><img src="assets/img/clientes/espacio-cubierto.png" alt="Espacio Cubierto" style="--alto:34px" /></li>
             <li><img src="assets/img/clientes/madesal.png" alt="Madesal" style="--alto:34px" /></li>
             <!-- Segunda copia para que la vuelta no tenga cortes (oculta para lectores de pantalla) -->
-            <li aria-hidden="true"><img src="assets/img/clientes/cap.png" alt="" style="--alto:38px" /></li>
+            <li aria-hidden="true"><span class="pendiente">Siderúrgica Huachipato · logo por recibir</span></li>
+            <li aria-hidden="true"><span class="pendiente">Cementos Bío Bío · logo por recibir</span></li>
+            <li aria-hidden="true"><span class="pendiente">Clínica Hacienda San Clemente · logo por recibir</span></li>
+            <li aria-hidden="true"><span class="pendiente">Grupo Mazal · logo por recibir</span></li>
             <li aria-hidden="true"><img src="assets/img/clientes/integrachile.png" alt="" style="--alto:28px" /></li>
             <li aria-hidden="true"><img src="assets/img/clientes/blumar.png" alt="" style="--alto:28px" /></li>
-            <li aria-hidden="true"><img src="assets/img/clientes/vitapro.png" alt="" style="--alto:26px" /></li>
             <li aria-hidden="true"><img src="assets/img/clientes/inchalam.png" alt="" style="--alto:26px" /></li>
             <li aria-hidden="true"><img src="assets/img/clientes/transportes-puelche.png" alt="" style="--alto:34px" /></li>
             <li aria-hidden="true"><img src="assets/img/clientes/clinica-biobio.png" alt="" style="--alto:34px" /></li>
@@ -366,7 +372,7 @@
 
     <!-- ===================== IMPACTO ===================== -->
     <section id="impacto" class="impacto" aria-labelledby="impacto-titulo" data-impacto>
-      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg" /><img class="impacto-fondo" src="assets/img/textura-chapa.jpg" alt="" aria-hidden="true" loading="lazy" /></picture>
+      <picture><source media="(max-width: 720px)" srcset="assets/img/textura-chapa-movil.jpg?v=2" /><img class="impacto-fondo" src="assets/img/textura-chapa.jpg?v=2" alt="" aria-hidden="true" loading="lazy" /></picture>
       <div class="contenedor">
         <div class="impacto-cabeza">
           <div class="impacto-titular">
@@ -499,25 +505,31 @@
             <p class="eq-cargo">CEO</p>
           </article>
           <article class="eq-persona">
-            <div class="eq-foto"><img src="assets/img/equipo/elizabeth-villablanca-ficha.jpg?v=4" alt="Elizabeth Villablanca, ejecutiva comercial de Consigliere MRO" width="400" height="500" loading="lazy" /></div>
+            <div class="eq-foto"><img src="assets/img/equipo/elizabeth-villablanca-ficha.jpg?v=4" alt="Elizabeth Villablanca, Customer Success de Consigliere MRO" width="400" height="500" loading="lazy" /></div>
             <div class="eq-nombre"><h3>Elizabeth Villablanca</h3><a class="eq-in" data-cta="linkedin-equipo-elizabeth" href="https://www.linkedin.com/in/elizabeth-villablanca/" target="_blank" rel="noopener" aria-label="Elizabeth Villablanca en LinkedIn (se abre en otra pestaña)">in</a></div>
-            <p class="eq-cargo">Ejecutiva comercial</p>
+            <p class="eq-cargo">Customer Success</p>
           </article>
           <article class="eq-persona">
-            <div class="eq-foto"><img src="assets/img/equipo/marcio-barreto-ficha.jpg?v=2" alt="Marcio Barreto, ejecutivo comercial de Consigliere MRO" width="400" height="500" loading="lazy" /></div>
+            <div class="eq-foto"><img src="assets/img/equipo/marcio-barreto-ficha.jpg?v=2" alt="Marcio Barreto, responsable de operaciones de Consigliere MRO" width="400" height="500" loading="lazy" /></div>
             <div class="eq-nombre"><h3>Marcio Barreto</h3><a class="eq-in" data-cta="linkedin-equipo-marcio" href="https://www.linkedin.com/in/marciombarreto/" target="_blank" rel="noopener" aria-label="Marcio Barreto en LinkedIn (se abre en otra pestaña)">in</a></div>
-            <p class="eq-cargo">Ejecutivo comercial</p>
+            <p class="eq-cargo">Responsable de operaciones</p>
           </article>
           <article class="eq-persona">
             <div class="eq-foto"><img src="assets/img/equipo/felipe-alarcon-ficha.jpg" alt="Felipe Alarcón, marketing digital de Consigliere MRO" width="320" height="400" loading="lazy" /></div>
             <div class="eq-nombre"><h3>Felipe Alarcón</h3><a class="eq-in" data-cta="linkedin-equipo-felipe" href="https://www.linkedin.com/in/felipeaudiovisual/" target="_blank" rel="noopener" aria-label="Felipe Alarcón en LinkedIn (se abre en otra pestaña)">in</a></div>
             <p class="eq-cargo">Marketing digital</p>
           </article>
+          <article class="eq-persona eq-postula">
+            <a class="eq-foto eq-postula-foto" data-cta="equipo-postula" href="#contacto" aria-label="Postula al equipo de Consigliere MRO"><span aria-hidden="true">?</span></a>
+            <div class="eq-nombre"><h3>¿Te sumas?</h3></div>
+            <p class="eq-cargo">Postulaciones abiertas</p>
+            <p class="eq-postula-texto">Si te gustaría formar parte de Consigliere MRO, escríbenos. Nos encantaría conocerte.</p>
+          </article>
         </div>
 
         <div class="eq-cita">
           <figure>
-            <blockquote><span class="porconfirmar">Aquí va una frase corta de Gianfranco, en sus palabras, sobre por qué existe Consigliere.</span></blockquote>
+            <blockquote>Tecnologías en abastecimiento hay montones, muy desarrolladas, muy buenas. Pero toda la tecnología no resuelve el problema: que a ti como empresa te llegue el producto en el momento en que realmente lo necesitas.</blockquote>
             <figcaption>Gianfranco Celle · CEO</figcaption>
           </figure>
         </div>
@@ -585,10 +597,12 @@
     <div class="franja franja-cierre" aria-hidden="true">
       <div class="franja-ventana">
         <ul class="franja-pista">
-          <li><img src="assets/img/clientes/cap.png" alt="" style="--alto:38px" /></li>
+          <li><span class="pendiente">Siderúrgica Huachipato · logo por recibir</span></li>
+          <li><span class="pendiente">Cementos Bío Bío · logo por recibir</span></li>
+          <li><span class="pendiente">Clínica Hacienda San Clemente · logo por recibir</span></li>
+          <li><span class="pendiente">Grupo Mazal · logo por recibir</span></li>
           <li><img src="assets/img/clientes/integrachile.png" alt="" style="--alto:28px" /></li>
           <li><img src="assets/img/clientes/blumar.png" alt="" style="--alto:28px" /></li>
-          <li><img src="assets/img/clientes/vitapro.png" alt="" style="--alto:26px" /></li>
           <li><img src="assets/img/clientes/inchalam.png" alt="" style="--alto:26px" /></li>
           <li><img src="assets/img/clientes/transportes-puelche.png" alt="" style="--alto:34px" /></li>
           <li><img src="assets/img/clientes/clinica-biobio.png" alt="" style="--alto:34px" /></li>
@@ -599,10 +613,12 @@
           <li><img src="assets/img/clientes/espacio-cubierto.png" alt="" style="--alto:34px" /></li>
           <li><img src="assets/img/clientes/madesal.png" alt="" style="--alto:34px" /></li>
           <!-- Segunda copia para que la vuelta no tenga cortes (oculta para lectores de pantalla) -->
-          <li aria-hidden="true"><img src="assets/img/clientes/cap.png" alt="" style="--alto:38px" /></li>
+          <li aria-hidden="true"><span class="pendiente">Siderúrgica Huachipato · logo por recibir</span></li>
+          <li aria-hidden="true"><span class="pendiente">Cementos Bío Bío · logo por recibir</span></li>
+          <li aria-hidden="true"><span class="pendiente">Clínica Hacienda San Clemente · logo por recibir</span></li>
+          <li aria-hidden="true"><span class="pendiente">Grupo Mazal · logo por recibir</span></li>
           <li aria-hidden="true"><img src="assets/img/clientes/integrachile.png" alt="" style="--alto:28px" /></li>
           <li aria-hidden="true"><img src="assets/img/clientes/blumar.png" alt="" style="--alto:28px" /></li>
-          <li aria-hidden="true"><img src="assets/img/clientes/vitapro.png" alt="" style="--alto:26px" /></li>
           <li aria-hidden="true"><img src="assets/img/clientes/inchalam.png" alt="" style="--alto:26px" /></li>
           <li aria-hidden="true"><img src="assets/img/clientes/transportes-puelche.png" alt="" style="--alto:34px" /></li>
           <li aria-hidden="true"><img src="assets/img/clientes/clinica-biobio.png" alt="" style="--alto:34px" /></li>

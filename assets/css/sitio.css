@@ -51,7 +51,7 @@ button { font: inherit; }
 
 /* ---------- Portada ---------- */
 .portada { position: relative; overflow: hidden; color: var(--blanco); background: var(--navy); display: flex; flex-direction: column; }
-.portada::before { content: ""; position: absolute; inset: 0; background: rgba(4, 24, 43, .30); z-index: 1; pointer-events: none; }
+.portada::before { content: ""; position: absolute; inset: 0; background: rgba(4, 24, 43, .40); z-index: 1; pointer-events: none; }
 .portada > * { position: relative; z-index: 2; }
 .portada .portada-fondo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 
@@ -675,3 +675,47 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 
 /* Textura: en celular se usa una versión vertical con perforaciones del mismo tamaño que en escritorio */
 .portada > picture, .impacto > picture, .legal-cabeza > picture { display: contents; }
+
+/* Equipo: quinta ficha de postulaciones (vista previa 22 dic) */
+.eq-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .eq-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .eq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .eq-grid { grid-template-columns: 1fr; } }
+.eq-postula-foto { display: flex; align-items: center; justify-content: center; text-decoration: none; border: 1px dashed var(--linea); background: var(--fondo-claro); transition: background .3s ease, border-color .3s ease; }
+.eq-postula-foto span { font-family: var(--serif); font-style: italic; font-size: 96px; line-height: 1; color: var(--navy); }
+.eq-postula-foto:hover { background: #e9eef3; border-color: var(--navy); }
+.eq-postula-texto { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cuerpo); }
+.aviso-previa { position: relative; z-index: 60; padding: 10px 24px; background: #ffc400; color: #062440; font: 600 13px/1.4 var(--sans); text-align: center; }
+.aviso-previa a { color: inherit; }
+
+/* Menú con 6 enlaces: siempre en una línea en computador y tablet (vista previa 23 dic) */
+.menu { flex-wrap: nowrap; }
+.menu a, .barra-cuerpo .boton-chico { white-space: nowrap; }
+@media (max-width: 1280px) { .menu { gap: 20px; font-size: 14.5px; } }
+@media (max-width: 1060px) {
+  .menu { gap: 14px; font-size: 14px; }
+  .barra-cuerpo { gap: 16px; }
+  .barra-cuerpo .boton-chico { padding: 10px 16px; font-size: 14px; }
+}
+@media (max-width: 880px) {
+  .menu { gap: 12px; font-size: 13.5px; }
+  .barra-cuerpo .marca img, .barra-industria .marca img { height: 52px; }
+}
+.cabecera { flex-wrap: nowrap; }
+.cabecera .boton-chico { white-space: nowrap; }
+@media (max-width: 1060px) { .cabecera { gap: 16px; } .cabecera .boton-chico { padding: 10px 16px; font-size: 14px; } }
+@media (max-width: 1060px) { .cabecera .marca img { height: 120px; } }
+@media (max-width: 880px) { .cabecera .marca img { height: 88px; } .cabecera .menu { gap: 10px; } }
+
+/* Textura de chapa a la misma escala en todas las secciones (agujeros de ~13 px) */
+.portada .portada-fondo, .impacto .impacto-fondo, .legal-cabeza .portada-fondo, .inv-fondo img {
+  position: absolute; inset: auto; max-width: none; object-fit: cover;
+  width: max(100%, 1920px); height: max(100%, 1120px);
+  left: calc(50% - max(50%, 960px)); top: calc(50% - max(50%, 560px));
+}
+@media (max-width: 720px) {
+  .portada .portada-fondo, .impacto .impacto-fondo, .legal-cabeza .portada-fondo, .inv-fondo img {
+    width: max(100%, 390px); height: max(100%, 1300px);
+    left: calc(50% - max(50%, 195px)); top: calc(50% - max(50%, 650px));
+  }
+}
