@@ -715,7 +715,7 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
 }
 @media (max-width: 720px) {
   .portada .portada-fondo, .impacto .impacto-fondo, .legal-cabeza .portada-fondo, .inv-fondo img {
-    width: max(100%, 390px); height: max(100%, 1300px);
-    left: calc(50% - max(50%, 195px)); top: calc(50% - max(50%, 650px));
+    width: max(100%, 430px); height: max(100%, 1980px);
+    left: calc(50% - max(50%, 215px)); top: calc(50% - max(50%, 990px));
   }
 }

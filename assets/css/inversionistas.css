@@ -24,6 +24,7 @@
 .inv-chapa > .contenedor { position: relative; z-index: 2; }
 .inv-chapa .migas, .inv-chapa .migas a { color: var(--texto-suave); }
 .inv-chapa .migas a:hover { color: var(--blanco); }
+.inv-chapa .migas [aria-current] { color: var(--blanco); }
 .inv-chapa .etiqueta { color: var(--texto-suave); }
 .inv-chapa.ind-portada h1 { color: var(--blanco); font-size: clamp(44px, 5.4vw, 76px); font-weight: 800; }
 .inv-chapa.ind-portada h1 .serif { color: var(--amarillo); }
