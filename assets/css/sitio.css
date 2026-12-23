@@ -719,3 +719,22 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
     left: calc(50% - max(50%, 215px)); top: calc(50% - max(50%, 990px));
   }
 }
+
+/* ---------- Cinta en movimiento entre Industrias y Equipo ---------- */
+.cinta { position: relative; overflow: hidden; background: var(--navy); color: var(--blanco); padding: 30px 0; }
+.cinta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(4, 24, 43, .45); pointer-events: none; }
+.cinta > picture { display: contents; }
+.cinta .cinta-fondo { position: absolute; z-index: 0; max-width: none; object-fit: cover;
+  width: max(100%, 1920px); height: max(100%, 1120px); left: calc(50% - max(50%, 960px)); top: calc(50% - max(50%, 560px)); }
+.cinta-ventana { position: relative; z-index: 2; overflow: hidden; }
+.cinta-pista { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; width: max-content; animation: desliza 45s linear infinite; }
+.cinta-pista li { flex: none; display: flex; align-items: center; margin-right: 40px; white-space: nowrap; }
+.cinta-nombre { font-family: var(--sans); font-weight: 800; letter-spacing: -.02em; font-size: clamp(30px, 3.6vw, 52px); line-height: 1; }
+.cinta-serif { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--amarillo); font-size: clamp(34px, 4.1vw, 60px); line-height: 1; }
+.cinta-sep { width: 12px; height: 12px; background: var(--amarillo); transform: rotate(45deg); }
+@media (max-width: 720px) {
+  .cinta { padding: 22px 0; }
+  .cinta-pista li { margin-right: 26px; }
+  .cinta .cinta-fondo { width: max(100%, 430px); height: max(100%, 1980px); left: calc(50% - max(50%, 215px)); top: calc(50% - max(50%, 990px)); }
+}
+@media (prefers-reduced-motion: reduce) { .cinta-pista { animation: none; } }
