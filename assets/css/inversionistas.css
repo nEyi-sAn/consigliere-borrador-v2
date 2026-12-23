@@ -1,0 +1,81 @@
+/* Página de inversionistas (vista previa 22 dic) */
+.inv-portada .contenedor { padding-bottom: 48px; }
+.inv-bajada { max-width: 640px; margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--cuerpo); }
+.inv-bloque { background: var(--blanco); color: var(--tinta); }
+.inv-bloque .contenedor { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 48px; }
+.inv-hitos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.inv-hitos li, .inv-perfiles li { padding: 32px; border-radius: 22px; background: var(--fondo-claro); display: flex; flex-direction: column; gap: 10px; }
+.inv-num { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--suave); }
+.inv-hitos h3, .inv-perfiles h3 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.inv-hitos p, .inv-perfiles p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--cuerpo); }
+.inv-oscuro { background: var(--navy); color: var(--blanco); }
+.inv-dos { display: grid !important; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.inv-oscuro h2 { margin: 12px 0 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -.03em; }
+.inv-oscuro h3 { margin: 0 0 12px; font-size: 20px; }
+.inv-oscuro p { font-size: 18px; line-height: 1.55; color: var(--texto-claro); }
+.inv-perfiles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.inv-nota { margin: 0; font-size: 14px; }
+@media (max-width: 860px) { .inv-hitos, .inv-perfiles, .inv-dos { grid-template-columns: 1fr; } .inv-bloque .contenedor { padding-top: 64px; padding-bottom: 64px; } }
+
+/* ===== Versiones con textura de chapa (23 dic) ===== */
+.inv-chapa { position: relative; overflow: hidden; background: var(--navy); color: var(--blanco); }
+.inv-chapa::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(4, 24, 43, .40); pointer-events: none; }
+.inv-fondo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.inv-chapa > .contenedor { position: relative; z-index: 2; }
+.inv-chapa .migas, .inv-chapa .migas a { color: var(--texto-suave); }
+.inv-chapa .migas a:hover { color: var(--blanco); }
+.inv-chapa .migas [aria-current] { color: var(--blanco); }
+.inv-chapa .etiqueta { color: var(--texto-suave); }
+.inv-chapa.ind-portada h1 { color: var(--blanco); font-size: clamp(44px, 5.4vw, 76px); font-weight: 800; }
+.inv-chapa.ind-portada h1 .serif { color: var(--amarillo); }
+.inv-chapa .inv-bajada { color: var(--texto-claro); font-size: 21px; }
+
+/* C · línea de tiempo amarilla y ronda con remate */
+.inv-vc .inv-portada.inv-chapa .contenedor { min-height: min(70vh, 700px); padding-top: 72px; padding-bottom: 88px; }
+.inv-linea { position: relative; gap: 40px; }
+.inv-linea::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--amarillo); }
+.inv-linea li { position: relative; background: transparent; padding: 56px 0 0; }
+.inv-linea li::before { content: ""; position: absolute; left: 0; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); border: 4px solid var(--amarillo); }
+.inv-linea .inv-num { font-size: 13px; color: var(--navy); }
+.inv-ronda-chapa > .contenedor { padding-top: 120px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 18px; }
+.inv-ronda-chapa h2 { margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+.inv-remate { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(44px, 6vw, 80px); line-height: 1.02; color: var(--amarillo); }
+.inv-para { max-width: 620px; margin: 16px 0 0; font-size: 20px; line-height: 1.5; color: var(--texto-claro); }
+@media (max-width: 860px) {
+  .inv-linea::before { left: 10px; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
+  .inv-linea li { padding: 0 0 0 48px; }
+  .inv-linea li::before { top: 0; }
+}
+
+/* Animación de la línea de tiempo (solo si el JS agrega .il-anima) */
+.inv-linea .inv-num { display: inline-block; }
+.il-anima::before { transform: scaleX(0); transform-origin: left center; transition: transform 2.2s cubic-bezier(.65, 0, .35, 1); }
+.il-anima li { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1.2); }
+.il-anima li::before { transform: scale(0); }
+.il-anima .inv-num { font-family: var(--mono); }
+.il-visible::before { transform: none; }
+.il-visible li { opacity: 1; transform: none; }
+.il-visible li:nth-child(1) { transition-delay: .15s; }
+.il-visible li:nth-child(2) { transition-delay: .9s; }
+.il-visible li:nth-child(3) { transition-delay: 1.65s; }
+.il-visible li::before { animation: il-pop .55s cubic-bezier(.2, 1.6, .4, 1) forwards, il-pulso 1.4s ease-out forwards; }
+.il-visible li:nth-child(1)::before { animation-delay: .15s, .7s; }
+.il-visible li:nth-child(2)::before { animation-delay: .9s, 1.45s; }
+.il-visible li:nth-child(3)::before { animation-delay: 1.65s, 2.2s; }
+.il-visible li:nth-child(3)::before { background: var(--amarillo); }
+.il-visible .inv-num { animation: il-num .5s ease-out both; }
+.il-visible li:nth-child(1) .inv-num { animation-delay: .3s; }
+.il-visible li:nth-child(2) .inv-num { animation-delay: 1.05s; }
+.il-visible li:nth-child(3) .inv-num { animation-delay: 1.8s; }
+@keyframes il-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes il-pulso { 0% { box-shadow: 0 0 0 0 rgba(255, 196, 0, .65); } 100% { box-shadow: 0 0 0 22px rgba(255, 196, 0, 0); } }
+@keyframes il-num { 0% { transform: translateY(8px) scale(.8); opacity: 0; } 60% { transform: translateY(-3px) scale(1.15); opacity: 1; } 100% { transform: none; } }
+@media (max-width: 860px) {
+  .il-anima::before { transform: scaleY(0); transform-origin: center top; }
+  .il-visible::before { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .il-anima::before, .il-anima li, .il-anima li::before, .il-anima .inv-num { transition: none; animation: none; transform: none; opacity: 1; } }
+
+/* Franja de IncubaUdeC y Acelera Latam al pie de la portada (mismo formato que la de clientes) */
+.inv-chapa > .inv-franja { position: relative; z-index: 2; }
+.inv-vc .inv-portada.inv-chapa .contenedor { padding-bottom: 56px; }

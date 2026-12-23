@@ -9,7 +9,7 @@
   'use strict';
 
   var CONFIG = {
-    ga4: '', // ID de medición GA4, formato "G-XXXXXXXXXX"
+    ga4: 'G-QS58QHVVYR', // ID de medición GA4, formato "G-XXXXXXXXXX"
     linkedin: '',       // Partner ID de LinkedIn (solo números)
     linkedinConversiones: {
       // ID de conversión de Campaign Manager por tipo de clic (opcional)
@@ -20,7 +20,9 @@
 
   window.CMRO_LINKEDIN_LEAD = Number(CONFIG.linkedinConversiones.piloto) || 0;
 
-  var CLAVE = 'cmro_consentimiento';   // valor guardado: "aceptado" | "rechazado"
+  // Clave propia del v2: los dos borradores comparten dominio (neyi-san.github.io) y, con la misma clave,
+  // aceptar o rechazar en uno escondía el aviso en el otro.
+  var CLAVE = 'cmro_consentimiento_v2';   // valor guardado: "aceptado" | "rechazado"
   var VERSION = '1';                   // subir si cambia la política y hay que volver a preguntar
   var cargado = false;
 
@@ -105,8 +107,37 @@
 
   /* ---------- Aviso de cookies ---------- */
   function aviso() { return document.getElementById('aviso-cookies'); }
-  function mostrar() { var el = aviso(); if (el) { el.hidden = false; } }
-  function ocultar() { var el = aviso(); if (el) { el.hidden = true; } }
+  function medir() {
+    var el = aviso();
+    if (el && !el.hidden) document.documentElement.style.setProperty('--aviso-alto', el.offsetHeight + 'px');
+  }
+  function mostrar() {
+    var el = aviso(); if (!el) return;
+    el.hidden = false;
+    document.documentElement.classList.add('aviso-visible');
+    medir();
+  }
+  function ocultar() {
+    var el = aviso(); if (el) { el.hidden = true; }
+    document.documentElement.classList.remove('aviso-visible');
+  }
+  window.addEventListener('resize', medir);
+
+  /* En el inicio, el aviso espera a que la persona baje de la portada (o 8 s) para no tapar la franja de logos. */
+  function mostrarCuandoCorresponda() {
+    var portada = document.querySelector('.portada');
+    if (!portada) { mostrar(); return; }
+    var listo = false;
+    function ya() {
+      if (listo) return; listo = true;
+      window.removeEventListener('scroll', alBajar);
+      clearTimeout(reloj);
+      if (leer() === null) mostrar();
+    }
+    function alBajar() { if (window.scrollY > portada.offsetHeight * 0.35) ya(); }
+    var reloj = setTimeout(ya, 8000);
+    window.addEventListener('scroll', alBajar, { passive: true });
+  }
 
   function decidir(estado) {
     var anterior = leer();
@@ -135,7 +166,7 @@
 
     var estado = leer();
     if (estado === 'aceptado') cargarEtiquetas();
-    else if (estado === null) mostrar();
+    else if (estado === null) mostrarCuandoCorresponda();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
