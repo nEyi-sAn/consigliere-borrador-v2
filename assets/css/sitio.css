@@ -786,3 +786,11 @@ section[id], [id].ancla { scroll-margin-top: 92px; }
   .mm-panel, .mm-velo, .mm-enlaces a { transition: none !important; }
 }
 
+
+/* Equipo en celular: una ficha por fila, más chica y centrada */
+@media (max-width: 520px) {
+  .eq-grid { gap: 32px; justify-items: center; }
+  .eq-persona { width: 100%; max-width: 250px; }
+  .eq-foto { border-radius: 18px; }
+  .eq-postula-foto span { font-size: 72px; }
+}
