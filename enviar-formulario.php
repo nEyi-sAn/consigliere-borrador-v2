@@ -3,9 +3,8 @@
   Consigliere MRO: recibe los dos formularios del sitio (piloto de 60 días y
   primera cotización) y los envía por correo a contacto@consiglieremro.cl.
 
-  Envía por SMTP con la cuenta contacto@consiglieremro.cl (el hosting no
-  permite mail()). La clave NO está aquí: vive en config-correo.php, que solo
-  existe en el hosting y está fuera del repositorio (.gitignore).
+  Si existe config-correo.php, envía por SMTP con la cuenta contacto@; si no,
+  usa mail() del hosting (iHosting). La clave nunca va en este archivo.
   Responde en JSON: {"ok":true} o {"ok":false,"error":"..."}, que es lo que
   espera formularios.js.
 */
@@ -126,13 +125,24 @@ $cuerpo .= "\nBotón de origen: " . una_linea(cortar((string) ($_POST['origen'] 
 $cuerpo .= "\nFecha: " . date('d-m-Y H:i');
 $cuerpo .= "\n\nPara responder, usa Responder: el correo va directo a " . $correo . ".\n";
 
-// 8) Enviar por SMTP
+// 8) Enviar: por SMTP si existe config-correo.php; si no, con el correo del propio hosting
 $cfg = cmro_smtp_config();
-if ($cfg === null) {
-  responder(false, 'config', 500);
-}
 try {
-  cmro_smtp_enviar($cfg, DESTINO, REMITENTE, 'Sitio web Consigliere MRO', $correo, $asunto, $cuerpo);
+  if ($cfg !== null) {
+    cmro_smtp_enviar($cfg, DESTINO, REMITENTE, 'Sitio web Consigliere MRO', $correo, $asunto, $cuerpo);
+  } else {
+    $encabezados = [
+      'From: =?UTF-8?B?' . base64_encode('Sitio web Consigliere MRO') . '?= <' . REMITENTE . '>',
+      'Reply-To: <' . $correo . '>',
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: base64',
+    ];
+    $enviado = @mail(DESTINO, '=?UTF-8?B?' . base64_encode($asunto) . '?=', chunk_split(base64_encode($cuerpo)), implode("\r\n", $encabezados), '-f' . REMITENTE);
+    if (!$enviado) {
+      throw new RuntimeException('mail() rechazado por el hosting');
+    }
+  }
 } catch (Throwable $e) {
   error_log('consiglieremro formulario: ' . $e->getMessage());
   responder(false, 'envio', 500);
